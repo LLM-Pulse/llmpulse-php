@@ -79,7 +79,7 @@ listApiKeys($page, $per_page): \LLMPulse\Model\ListApiKeys200Response
 
 List API keys
 
-Lists the API keys of the user the calling key belongs to, newest first, revoked and expired ones included: name, the visible prefix of the token, scope (read or read_write), the projects a key is limited to (project_scoped, project_ids; an empty list on an account-wide key), when it was created and last used, and when it was revoked (null for a key that expired without being revoked). The secret token is only ever returned once, by POST /api_keys. Requires an account-wide `read_write` scope API key: a key limited to some projects answers ERR_KEY_PROJECT_SCOPED. Still answers after the account moves below the Scale plan, so old keys can be found and revoked. A team member needs the API Keys permission and sees only their own keys.
+Lists the API keys of the user the calling key belongs to, newest first, revoked and expired ones included: name, the visible prefix of the token, scope (read or read_write), the projects a key is limited to (project_scoped, project_ids; an empty list on an account-wide key), when it was created and last used, when it was revoked (null for a key that expired without being revoked) and when it expires (expires_at, null for a key that never expires). The secret token is only ever returned once, by POST /api_keys. Requires an account-wide `read_write` scope API key: a key limited to some projects answers ERR_KEY_PROJECT_SCOPED. Still answers after the account moves below the Scale plan, so old keys can be found and revoked. A team member needs the API Keys permission and sees only their own keys.
 
 ### Example
 

@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **int** |  |
 **enabled** | **bool** | Fact Check is on for the project. When false every count is zero. |
+**fact_sheet** | [**\LLMPulse\Model\FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional]
 **from** | **\DateTime** |  |
 **to** | **\DateTime** |  |
 **model** | **string** | The AI model the counts are narrowed to, or null for all | [optional]
-**facts_status** | **string** | The read of the brand&#39;s site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off | [optional]
+**facts_status** | **string** | The read of the brand&#39;s site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet | [optional]
 **facts_refreshed_at** | **\DateTime** |  | [optional]
-**first_results_at** | **\DateTime** | When the first check finished. Null until then. | [optional]
+**first_results_at** | **\DateTime** | When the first check against the website finished. Null until then, and for a fact sheet. | [optional]
 **first_check** | [**\LLMPulse\Model\FactCheckSummaryResponseFirstCheck**](FactCheckSummaryResponseFirstCheck.md) |  | [optional]
 **answers_checked** | **int** | Answers checked in the window |
 **answers_with_error** | **int** | Checked answers holding at least one confirmed error | [optional]

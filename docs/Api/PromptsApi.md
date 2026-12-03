@@ -450,7 +450,7 @@ try {
 ## `listPromptExecutions()`
 
 ```php
-listPromptExecutions($project_id, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $from, $to, $mention_filter, $citation_filter, $competitors, $output, $prompt_type, $brand_kind): \LLMPulse\Model\PromptExecutionsResponse
+listPromptExecutions($project_id, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $from, $to, $mention_filter, $citation_filter, $competitors, $output, $prompt_type, $brand_kind): \LLMPulse\Model\PromptExecutionsResponse
 ```
 
 List prompt executions
@@ -478,6 +478,7 @@ $per_page = 20; // int
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM.
@@ -490,7 +491,7 @@ $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-sep
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 
 try {
-    $result = $apiInstance->listPromptExecutions($project_id, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $from, $to, $mention_filter, $citation_filter, $competitors, $output, $prompt_type, $brand_kind);
+    $result = $apiInstance->listPromptExecutions($project_id, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $from, $to, $mention_filter, $citation_filter, $competitors, $output, $prompt_type, $brand_kind);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PromptsApi->listPromptExecutions: ', $e->getMessage(), PHP_EOL;
@@ -507,6 +508,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **from** | **\DateTime**| Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. | [optional] |
@@ -538,7 +540,7 @@ try {
 ## `listPrompts()`
 
 ```php
-listPrompts($project_id, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $prompt_type, $brand_kind, $from, $to, $output): \LLMPulse\Model\PromptsResponse
+listPrompts($project_id, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $from, $to, $output): \LLMPulse\Model\PromptsResponse
 ```
 
 List prompts
@@ -566,6 +568,7 @@ $per_page = 20; // int
 $model = 'model_example'; // string | Keep only the prompts with at least one execution on this AI model, of any outcome and date (the prompts /dimensions/prompt_executions lists for the same model). Prompts have no model of their own, so a prompt with no execution on this model yet (a newly enabled model, or a locale the model does not cover) is left out. An unknown value, or a model the API key's user has not enabled, returns 422 ERR_INVALID_PARAM. from and to still filter prompt creation.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
@@ -575,7 +578,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->listPrompts($project_id, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $prompt_type, $brand_kind, $from, $to, $output);
+    $result = $apiInstance->listPrompts($project_id, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $from, $to, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PromptsApi->listPrompts: ', $e->getMessage(), PHP_EOL;
@@ -592,6 +595,7 @@ try {
 | **model** | **string**| Keep only the prompts with at least one execution on this AI model, of any outcome and date (the prompts /dimensions/prompt_executions lists for the same model). Prompts have no model of their own, so a prompt with no execution on this model yet (a newly enabled model, or a locale the model does not cover) is left out. An unknown value, or a model the API key&#39;s user has not enabled, returns 422 ERR_INVALID_PARAM. from and to still filter prompt creation. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |
@@ -620,7 +624,7 @@ try {
 ## `listQueryFanOuts()`
 
 ```php
-listQueryFanOuts($project_id, $page, $per_page, $view, $order, $direction, $query, $model, $collection_id, $country_code, $language_code, $prompt, $prompt_type, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\QueryFanOutsResponse
+listQueryFanOuts($project_id, $page, $per_page, $view, $order, $direction, $query, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\QueryFanOutsResponse
 ```
 
 List query fan-out
@@ -654,6 +658,7 @@ $query = 'query_example'; // string | Case-insensitive substring filter on the s
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
@@ -664,7 +669,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->listQueryFanOuts($project_id, $page, $per_page, $view, $order, $direction, $query, $model, $collection_id, $country_code, $language_code, $prompt, $prompt_type, $brand_kind, $range, $from, $to, $output);
+    $result = $apiInstance->listQueryFanOuts($project_id, $page, $per_page, $view, $order, $direction, $query, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $range, $from, $to, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PromptsApi->listQueryFanOuts: ', $e->getMessage(), PHP_EOL;
@@ -685,6 +690,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |

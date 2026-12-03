@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **statement** | **string** |  |
 **topic** | **string** |  |
 **status** | **string** | active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding&#39;s fact may also be superseded or rejected |
+**period** | **string** | The period a fact sheet&#39;s figure covers; null for a fact that is simply true now and for every fact read from the website | [optional]
 **origin** | **string** | site or verification: read from the brand&#39;s website; customer_choice, customer_edit, manual: set by the brand&#39;s team |
 **team** | **bool** | Set by the brand&#39;s team rather than read from the site |
 **source_url** | **string** |  | [optional]

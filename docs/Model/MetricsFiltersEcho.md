@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **collection_ids** | **int[]** |  | [optional]
 **domains** | **string[]** |  | [optional]
 **country_code** | **string** | Comma-separated country codes | [optional]
+**location_id** | **string** | The location_id parameter as sent (one id, none, or a comma-separated list) | [optional]
 **language_code** | **string** | Comma-separated language codes | [optional]
 **prompt** | **int** | The prompt id filter | [optional]
 **prompt_type** | **string** | Comma-separated prompt types | [optional]

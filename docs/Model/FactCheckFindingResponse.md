@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **status** | **string** |  |
 **fixed_at** | **\DateTime** | When someone marked the source of the error fixed | [optional]
 **project_id** | **int** |  |
+**fact_sheet** | [**\LLMPulse\Model\FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional]
 **from** | **\DateTime** |  | [optional]
 **to** | **\DateTime** |  | [optional]
 **explanation** | **string** | Why the claim is wrong | [optional]

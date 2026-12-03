@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**fact_sheet_id** | **int** |  | [optional]
 **status** | **string** |  | [optional]
 **model** | **string** |  | [optional]
 **fixed** | **bool** |  | [optional]

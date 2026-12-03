@@ -270,7 +270,7 @@ try {
 ## `getCitedUrlDetail()`
 
 ```php
-getCitedUrlDetail($project_id, $url_sha256, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $source_type, $sentiment, $content_gap, $include_series): \LLMPulse\Model\CitedUrlDetailsResponse
+getCitedUrlDetail($project_id, $url_sha256, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $source_type, $sentiment, $content_gap, $include_series): \LLMPulse\Model\CitedUrlDetailsResponse
 ```
 
 Cited URL detail
@@ -299,6 +299,7 @@ $url_sha256 = 'url_sha256_example'; // string | 64-character hex SHA-256 of the 
 $model = 'model_example'; // string | Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key's user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -310,7 +311,7 @@ $content_gap = 'content_gap_example'; // string | mentioned: the cited page ment
 $include_series = false; // bool | Adds citation_series. Without it the response is unchanged.
 
 try {
-    $result = $apiInstance->getCitedUrlDetail($project_id, $url_sha256, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $source_type, $sentiment, $content_gap, $include_series);
+    $result = $apiInstance->getCitedUrlDetail($project_id, $url_sha256, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $source_type, $sentiment, $content_gap, $include_series);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->getCitedUrlDetail: ', $e->getMessage(), PHP_EOL;
@@ -326,6 +327,7 @@ try {
 | **model** | **string**| Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -356,7 +358,7 @@ try {
 ## `getMentionsByCitingDomain()`
 
 ```php
-getMentionsByCitingDomain($project_id, $domains, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to): \LLMPulse\Model\CitingDomainMentionShareResponse
+getMentionsByCitingDomain($project_id, $domains, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to): \LLMPulse\Model\CitingDomainMentionShareResponse
 ```
 
 Mention share by citing domain
@@ -385,6 +387,7 @@ $domains = array('domains_example'); // string[] | Source domains to analyze: on
 $model = 'model_example'; // string | Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key's user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -392,7 +395,7 @@ $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
 
 try {
-    $result = $apiInstance->getMentionsByCitingDomain($project_id, $domains, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to);
+    $result = $apiInstance->getMentionsByCitingDomain($project_id, $domains, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->getMentionsByCitingDomain: ', $e->getMessage(), PHP_EOL;
@@ -408,6 +411,7 @@ try {
 | **model** | **string**| Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -434,7 +438,7 @@ try {
 ## `getUrlList()`
 
 ```php
-getUrlList($id, $project_id, $status, $order, $direction, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $range): \LLMPulse\Model\UrlListDetailResponse
+getUrlList($id, $project_id, $status, $order, $direction, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $range): \LLMPulse\Model\UrlListDetailResponse
 ```
 
 Get a URL list report
@@ -468,6 +472,7 @@ $per_page = 20; // int
 $model = 'model_example'; // string | Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key's user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -476,7 +481,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
 
 try {
-    $result = $apiInstance->getUrlList($id, $project_id, $status, $order, $direction, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $range);
+    $result = $apiInstance->getUrlList($id, $project_id, $status, $order, $direction, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $range);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->getUrlList: ', $e->getMessage(), PHP_EOL;
@@ -497,6 +502,7 @@ try {
 | **model** | **string**| Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -524,7 +530,7 @@ try {
 ## `listCitationGroups()`
 
 ```php
-listCitationGroups($project_id, $view, $page, $per_page, $order, $direction, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $key, $include_series, $query, $source_type, $sentiment, $content_gap): \LLMPulse\Model\CitationGroupsResponse
+listCitationGroups($project_id, $view, $page, $per_page, $order, $direction, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $key, $include_series, $query, $source_type, $sentiment, $content_gap): \LLMPulse\Model\CitationGroupsResponse
 ```
 
 Grouped citation intelligence
@@ -557,6 +563,7 @@ $direction = 'direction_example'; // string
 $model = 'model_example'; // string | Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key's user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -570,7 +577,7 @@ $sentiment = 'sentiment_example'; // string | Keeps the citations of answers wit
 $content_gap = 'content_gap_example'; // string | mentioned: the cited page mentions your brand. gap: it mentions a competitor but not your brand. Only pages with usable content whose mention analysis has completed for this project match.
 
 try {
-    $result = $apiInstance->listCitationGroups($project_id, $view, $page, $per_page, $order, $direction, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $key, $include_series, $query, $source_type, $sentiment, $content_gap);
+    $result = $apiInstance->listCitationGroups($project_id, $view, $page, $per_page, $order, $direction, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $key, $include_series, $query, $source_type, $sentiment, $content_gap);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->listCitationGroups: ', $e->getMessage(), PHP_EOL;
@@ -590,6 +597,7 @@ try {
 | **model** | **string**| Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -622,7 +630,7 @@ try {
 ## `listCitedUrlOccurrences()`
 
 ```php
-listCitedUrlOccurrences($project_id, $url_sha256, $page, $per_page, $sentiment): \LLMPulse\Model\CitedUrlOccurrencesResponse
+listCitedUrlOccurrences($project_id, $url_sha256, $location_id, $page, $per_page, $sentiment): \LLMPulse\Model\CitedUrlOccurrencesResponse
 ```
 
 Cited URL occurrences
@@ -646,12 +654,13 @@ $apiInstance = new LLMPulse\Api\SourcesCitationIntelligenceApi(
 );
 $project_id = 56; // int | Project ID
 $url_sha256 = 'url_sha256_example'; // string | 64-character hex SHA-256 of the cited URL
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $page = 1; // int
 $per_page = 20; // int
 $sentiment = 'sentiment_example'; // string | Keeps the occurrences in answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED.
 
 try {
-    $result = $apiInstance->listCitedUrlOccurrences($project_id, $url_sha256, $page, $per_page, $sentiment);
+    $result = $apiInstance->listCitedUrlOccurrences($project_id, $url_sha256, $location_id, $page, $per_page, $sentiment);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->listCitedUrlOccurrences: ', $e->getMessage(), PHP_EOL;
@@ -664,6 +673,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **project_id** | **int**| Project ID | |
 | **url_sha256** | **string**| 64-character hex SHA-256 of the cited URL | |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **per_page** | **int**|  | [optional] [default to 20] |
 | **sentiment** | **string**| Keeps the occurrences in answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. | [optional] |
@@ -688,7 +698,7 @@ try {
 ## `listSources()`
 
 ```php
-listSources($project_id, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $from, $to, $source_type, $mention_filter, $competitors, $output, $prompt_type, $brand_kind, $range): \LLMPulse\Model\SourcesResponse
+listSources($project_id, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $from, $to, $source_type, $mention_filter, $competitors, $output, $prompt_type, $brand_kind, $range): \LLMPulse\Model\SourcesResponse
 ```
 
 List source URLs
@@ -716,6 +726,7 @@ $per_page = 20; // int
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM.
@@ -729,7 +740,7 @@ $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
 
 try {
-    $result = $apiInstance->listSources($project_id, $page, $per_page, $model, $collection_id, $country_code, $language_code, $prompt, $from, $to, $source_type, $mention_filter, $competitors, $output, $prompt_type, $brand_kind, $range);
+    $result = $apiInstance->listSources($project_id, $page, $per_page, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $from, $to, $source_type, $mention_filter, $competitors, $output, $prompt_type, $brand_kind, $range);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->listSources: ', $e->getMessage(), PHP_EOL;
@@ -746,6 +757,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **from** | **\DateTime**| Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. | [optional] |
@@ -778,7 +790,7 @@ try {
 ## `listUrlLists()`
 
 ```php
-listUrlLists($project_id, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $range): \LLMPulse\Model\UrlListsResponse
+listUrlLists($project_id, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $range): \LLMPulse\Model\UrlListsResponse
 ```
 
 List URL lists
@@ -806,6 +818,7 @@ $project_id = 56; // int | Project ID
 $model = 'model_example'; // string | Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key's user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -814,7 +827,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
 
 try {
-    $result = $apiInstance->listUrlLists($project_id, $model, $collection_id, $country_code, $language_code, $prompt, $brand_kind, $from, $to, $range);
+    $result = $apiInstance->listUrlLists($project_id, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $brand_kind, $from, $to, $range);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcesCitationIntelligenceApi->listUrlLists: ', $e->getMessage(), PHP_EOL;
@@ -829,6 +842,7 @@ try {
 | **model** | **string**| Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |

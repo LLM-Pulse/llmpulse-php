@@ -77,7 +77,7 @@ try {
 ## `getOwnedMediaSummary()`
 
 ```php
-getOwnedMediaSummary($project_id, $provider, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to): \LLMPulse\Model\OwnedMediaSummaryResponse
+getOwnedMediaSummary($project_id, $provider, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to): \LLMPulse\Model\OwnedMediaSummaryResponse
 ```
 
 Get an owned-media summary
@@ -106,6 +106,7 @@ $provider = 'provider_example'; // string | The platform to summarize, or overvi
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -113,7 +114,7 @@ $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start of the 
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it.
 
 try {
-    $result = $apiInstance->getOwnedMediaSummary($project_id, $provider, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to);
+    $result = $apiInstance->getOwnedMediaSummary($project_id, $provider, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OwnedMediaCommunitiesApi->getOwnedMediaSummary: ', $e->getMessage(), PHP_EOL;
@@ -129,6 +130,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
@@ -155,7 +157,7 @@ try {
 ## `listOwnedMedia()`
 
 ```php
-listOwnedMedia($project_id, $provider, $page, $per_page, $view, $store, $owned, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\OwnedMediaListResponse
+listOwnedMedia($project_id, $provider, $page, $per_page, $view, $store, $owned, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\OwnedMediaListResponse
 ```
 
 List owned-media citations
@@ -189,6 +191,7 @@ $owned = True; // bool | Return only rows belonging to the account's own connect
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -197,7 +200,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->listOwnedMedia($project_id, $provider, $page, $per_page, $view, $store, $owned, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to, $output);
+    $result = $apiInstance->listOwnedMedia($project_id, $provider, $page, $per_page, $view, $store, $owned, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OwnedMediaCommunitiesApi->listOwnedMedia: ', $e->getMessage(), PHP_EOL;
@@ -218,6 +221,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
@@ -245,7 +249,7 @@ try {
 ## `listOwnedMediaCitingPrompts()`
 
 ```php
-listOwnedMediaCitingPrompts($project_id, $provider, $page, $per_page, $url, $profile, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\OwnedMediaCitingPromptsResponse
+listOwnedMediaCitingPrompts($project_id, $provider, $page, $per_page, $url, $profile, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\OwnedMediaCitingPromptsResponse
 ```
 
 List the answers citing an owned-media item
@@ -278,6 +282,7 @@ $profile = 'profile_example'; // string | A handle (with or without @), a profil
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -286,7 +291,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->listOwnedMediaCitingPrompts($project_id, $provider, $page, $per_page, $url, $profile, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to, $output);
+    $result = $apiInstance->listOwnedMediaCitingPrompts($project_id, $provider, $page, $per_page, $url, $profile, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OwnedMediaCommunitiesApi->listOwnedMediaCitingPrompts: ', $e->getMessage(), PHP_EOL;
@@ -306,6 +311,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
@@ -333,7 +339,7 @@ try {
 ## `listRedditCitations()`
 
 ```php
-listRedditCitations($project_id, $page, $per_page, $view, $subreddit, $author, $status, $owned, $brand, $order, $direction, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\RedditResponse
+listRedditCitations($project_id, $page, $per_page, $view, $subreddit, $author, $status, $owned, $brand, $order, $direction, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to, $output): \LLMPulse\Model\RedditResponse
 ```
 
 List cited Reddit content
@@ -371,6 +377,7 @@ $direction = 'desc'; // string
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
@@ -379,7 +386,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->listRedditCitations($project_id, $page, $per_page, $view, $subreddit, $author, $status, $owned, $brand, $order, $direction, $model, $collection_id, $country_code, $language_code, $brand_kind, $range, $from, $to, $output);
+    $result = $apiInstance->listRedditCitations($project_id, $page, $per_page, $view, $subreddit, $author, $status, $owned, $brand, $order, $direction, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $range, $from, $to, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OwnedMediaCommunitiesApi->listRedditCitations: ', $e->getMessage(), PHP_EOL;
@@ -404,6 +411,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |

@@ -15,7 +15,7 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 ## `getAiModelInsightsSummary()`
 
 ```php
-getAiModelInsightsSummary($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $competitors): \LLMPulse\Model\AiModelInsightsSummaryResponse
+getAiModelInsightsSummary($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $competitors): \LLMPulse\Model\AiModelInsightsSummaryResponse
 ```
 
 AI Model Insights summary
@@ -46,13 +46,14 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $granularity = 'granularity_example'; // string
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $competitors = 'competitors_example'; // string | Comma-separated competitor IDs (a malformed or unknown ID returns ERR_INVALID_PARAM)
 
 try {
-    $result = $apiInstance->getAiModelInsightsSummary($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $competitors);
+    $result = $apiInstance->getAiModelInsightsSummary($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $competitors);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AIModelInsightsApi->getAiModelInsightsSummary: ', $e->getMessage(), PHP_EOL;
@@ -70,6 +71,7 @@ try {
 | **granularity** | **string**|  | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -95,7 +97,7 @@ try {
 ## `getAiModelPositionDistribution()`
 
 ```php
-getAiModelPositionDistribution($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $model, $brand1, $brand2): \LLMPulse\Model\AiModelPositionDistributionResponse
+getAiModelPositionDistribution($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $model, $brand1, $brand2): \LLMPulse\Model\AiModelPositionDistributionResponse
 ```
 
 Position distribution comparison
@@ -124,6 +126,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $granularity = 'granularity_example'; // string
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -132,7 +135,7 @@ $brand1 = 56; // int | Competitor ID for the first comparison brand (omit to com
 $brand2 = 56; // int
 
 try {
-    $result = $apiInstance->getAiModelPositionDistribution($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $model, $brand1, $brand2);
+    $result = $apiInstance->getAiModelPositionDistribution($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $model, $brand1, $brand2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AIModelInsightsApi->getAiModelPositionDistribution: ', $e->getMessage(), PHP_EOL;
@@ -150,6 +153,7 @@ try {
 | **granularity** | **string**|  | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -177,7 +181,7 @@ try {
 ## `getAiOverviewResults()`
 
 ```php
-getAiOverviewResults($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $page, $per_page): \LLMPulse\Model\AiOverviewResultsResponse
+getAiOverviewResults($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $page, $per_page): \LLMPulse\Model\AiOverviewResultsResponse
 ```
 
 Google AI Overview result availability
@@ -206,6 +210,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $granularity = 'granularity_example'; // string
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -213,7 +218,7 @@ $page = 1; // int
 $per_page = 20; // int
 
 try {
-    $result = $apiInstance->getAiOverviewResults($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $page, $per_page);
+    $result = $apiInstance->getAiOverviewResults($project_id, $range, $from, $to, $granularity, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $page, $per_page);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AIModelInsightsApi->getAiOverviewResults: ', $e->getMessage(), PHP_EOL;
@@ -231,6 +236,7 @@ try {
 | **granularity** | **string**|  | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
@@ -257,7 +263,7 @@ try {
 ## `getDeclinedAnswers()`
 
 ```php
-getDeclinedAnswers($project_id, $range, $from, $to, $model, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $page, $per_page): \LLMPulse\Model\AiModelDeclinedAnswersResponse
+getDeclinedAnswers($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $page, $per_page): \LLMPulse\Model\AiModelDeclinedAnswersResponse
 ```
 
 Declined answers (decline rate)
@@ -288,6 +294,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $model = 'model_example'; // string | The model whose declines to read, whether or not it is enabled for the API key's user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model).
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
@@ -295,7 +302,7 @@ $page = 1; // int
 $per_page = 20; // int
 
 try {
-    $result = $apiInstance->getDeclinedAnswers($project_id, $range, $from, $to, $model, $collection_id, $country_code, $language_code, $prompt_type, $brand_kind, $page, $per_page);
+    $result = $apiInstance->getDeclinedAnswers($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt_type, $brand_kind, $page, $per_page);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AIModelInsightsApi->getDeclinedAnswers: ', $e->getMessage(), PHP_EOL;
@@ -313,6 +320,7 @@ try {
 | **model** | **string**| The model whose declines to read, whether or not it is enabled for the API key&#39;s user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |

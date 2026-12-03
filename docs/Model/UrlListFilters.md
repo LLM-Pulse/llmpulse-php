@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **model** | **string** |  | [optional]
 **collection_id** | **string** |  | [optional]
 **country_code** | **string** |  | [optional]
+**location_id** | **string** |  | [optional]
 **language_code** | **string** |  | [optional]
 **prompt** | **int** |  | [optional]
 **brand_kind** | **string** |  | [optional]

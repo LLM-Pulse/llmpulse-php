@@ -126,6 +126,7 @@ Class | Method | HTTP request | Description
 *FactCheckApi* | [**getFactCheckSummary**](docs/Api/FactCheckApi.md#getfactchecksummary) | **GET** /fact_check/summary | Fact Check summary (Scale plan or above)
 *FactCheckApi* | [**listFactCheckFacts**](docs/Api/FactCheckApi.md#listfactcheckfacts) | **GET** /fact_check/facts | List Fact Check facts (Scale plan or above)
 *FactCheckApi* | [**listFactCheckFindings**](docs/Api/FactCheckApi.md#listfactcheckfindings) | **GET** /fact_check/findings | List Fact Check findings (Scale plan or above)
+*FactCheckApi* | [**listFactCheckSheets**](docs/Api/FactCheckApi.md#listfactchecksheets) | **GET** /fact_check/sheets | List Fact Check fact sheets (Scale plan or above)
 *GEOAuditsApi* | [**compareGeoAuditRuns**](docs/Api/GEOAuditsApi.md#comparegeoauditruns) | **GET** /geo_audits/{id}/comparison | Compare two GEO audit runs
 *GEOAuditsApi* | [**createGeoAudits**](docs/Api/GEOAuditsApi.md#creategeoaudits) | **POST** /geo_audits | Create GEO audits
 *GEOAuditsApi* | [**deleteGeoAudit**](docs/Api/GEOAuditsApi.md#deletegeoaudit) | **DELETE** /geo_audits/{id} | Delete (archive) a GEO audit
@@ -148,12 +149,18 @@ Class | Method | HTTP request | Description
 *GEOWriterApi* | [**sendIntelligenceTaskToCms**](docs/Api/GEOWriterApi.md#sendintelligencetasktocms) | **POST** /intelligence_tasks/{id}/send_to_cms | Send a GEO Writer task to WordPress as a draft
 *GEOWriterApi* | [**updateIntelligenceTaskContent**](docs/Api/GEOWriterApi.md#updateintelligencetaskcontent) | **PATCH** /intelligence_tasks/{id} | Edit GEO Writer task content
 *HealthApi* | [**ping**](docs/Api/HealthApi.md#ping) | **GET** /ping | Health check
+*LocationsApi* | [**createLocation**](docs/Api/LocationsApi.md#createlocation) | **POST** /locations | Create a location
+*LocationsApi* | [**deleteLocation**](docs/Api/LocationsApi.md#deletelocation) | **DELETE** /locations/{id} | Delete a location
+*LocationsApi* | [**findLocation**](docs/Api/LocationsApi.md#findlocation) | **GET** /locations/lookup | Look up candidate locations
+*LocationsApi* | [**listLocations**](docs/Api/LocationsApi.md#listlocations) | **GET** /dimensions/locations | List locations
+*LocationsApi* | [**updateLocation**](docs/Api/LocationsApi.md#updatelocation) | **PATCH** /locations/{id} | Rename a location
 *MentionsCitationsApi* | [**listAllCitations**](docs/Api/MentionsCitationsApi.md#listallcitations) | **GET** /dimensions/all_citations | List all citations (brand + competitor)
 *MentionsCitationsApi* | [**listAllMentions**](docs/Api/MentionsCitationsApi.md#listallmentions) | **GET** /dimensions/all_mentions | List all mentions (brand + competitor)
 *MentionsCitationsApi* | [**listCitations**](docs/Api/MentionsCitationsApi.md#listcitations) | **GET** /dimensions/citations | List brand citations
 *MentionsCitationsApi* | [**listCompetitorCitations**](docs/Api/MentionsCitationsApi.md#listcompetitorcitations) | **GET** /dimensions/competitor_citations | List competitor citations
 *MentionsCitationsApi* | [**listCompetitorMentions**](docs/Api/MentionsCitationsApi.md#listcompetitormentions) | **GET** /dimensions/competitor_mentions | List competitor mentions
 *MentionsCitationsApi* | [**listMentions**](docs/Api/MentionsCitationsApi.md#listmentions) | **GET** /dimensions/mentions | List brand mentions
+*MetricsApi* | [**getLocationMetrics**](docs/Api/MetricsApi.md#getlocationmetrics) | **GET** /metrics/locations | Per-location visibility metrics
 *MetricsApi* | [**getPromptSummary**](docs/Api/MetricsApi.md#getpromptsummary) | **GET** /metrics/prompt_summary | Per-prompt metrics summary
 *MetricsApi* | [**getShareOfVoice**](docs/Api/MetricsApi.md#getshareofvoice) | **GET** /metrics/sov | Share of Voice
 *MetricsApi* | [**getSummary**](docs/Api/MetricsApi.md#getsummary) | **GET** /metrics/summary | Aggregated metrics summary
@@ -439,6 +446,10 @@ Class | Method | HTTP request | Description
 - [FactCheckFindingsResponseFilters](docs/Model/FactCheckFindingsResponseFilters.md)
 - [FactCheckFixWindow](docs/Model/FactCheckFixWindow.md)
 - [FactCheckSeriesPoint](docs/Model/FactCheckSeriesPoint.md)
+- [FactCheckSheet](docs/Model/FactCheckSheet.md)
+- [FactCheckSheetCollection](docs/Model/FactCheckSheetCollection.md)
+- [FactCheckSheetRef](docs/Model/FactCheckSheetRef.md)
+- [FactCheckSheetsResponse](docs/Model/FactCheckSheetsResponse.md)
 - [FactCheckSummaryResponse](docs/Model/FactCheckSummaryResponse.md)
 - [FactCheckSummaryResponseFindings](docs/Model/FactCheckSummaryResponseFindings.md)
 - [FactCheckSummaryResponseFirstCheck](docs/Model/FactCheckSummaryResponseFirstCheck.md)
@@ -492,6 +503,19 @@ Class | Method | HTTP request | Description
 - [LocalBusinessesResponse](docs/Model/LocalBusinessesResponse.md)
 - [LocalBusinessesTotals](docs/Model/LocalBusinessesTotals.md)
 - [LocalesResponse](docs/Model/LocalesResponse.md)
+- [LocationCreateRequest](docs/Model/LocationCreateRequest.md)
+- [LocationDeleteResponse](docs/Model/LocationDeleteResponse.md)
+- [LocationLookupResponse](docs/Model/LocationLookupResponse.md)
+- [LocationMetricsByModel](docs/Model/LocationMetricsByModel.md)
+- [LocationMetricsItem](docs/Model/LocationMetricsItem.md)
+- [LocationMetricsKpiHighlight](docs/Model/LocationMetricsKpiHighlight.md)
+- [LocationMetricsKpis](docs/Model/LocationMetricsKpis.md)
+- [LocationMetricsLeader](docs/Model/LocationMetricsLeader.md)
+- [LocationMetricsLocation](docs/Model/LocationMetricsLocation.md)
+- [LocationMetricsResponse](docs/Model/LocationMetricsResponse.md)
+- [LocationResponse](docs/Model/LocationResponse.md)
+- [LocationUpdateRequest](docs/Model/LocationUpdateRequest.md)
+- [LocationsListResponse](docs/Model/LocationsListResponse.md)
 - [MentionRecord](docs/Model/MentionRecord.md)
 - [MentionsResponse](docs/Model/MentionsResponse.md)
 - [MetricsFiltersEcho](docs/Model/MetricsFiltersEcho.md)
@@ -692,6 +716,9 @@ Class | Method | HTTP request | Description
 - [TimeseriesSeries](docs/Model/TimeseriesSeries.md)
 - [TopSourcesResponse](docs/Model/TopSourcesResponse.md)
 - [TopSourcesResponseDataInner](docs/Model/TopSourcesResponseDataInner.md)
+- [TrackingLocation](docs/Model/TrackingLocation.md)
+- [TrackingLocationCandidate](docs/Model/TrackingLocationCandidate.md)
+- [TrackingLocationListItem](docs/Model/TrackingLocationListItem.md)
 - [TrustpilotReplies](docs/Model/TrustpilotReplies.md)
 - [UpdateAnnotationRequest](docs/Model/UpdateAnnotationRequest.md)
 - [UpdateCollectionRequest](docs/Model/UpdateCollectionRequest.md)
@@ -749,6 +776,6 @@ info@llmpulse.ai
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.110.0`
+- API version: `1.112.1`
     - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

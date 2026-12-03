@@ -77,7 +77,7 @@ try {
 ## `listAnswers()`
 
 ```php
-listAnswers($project_id, $model, $collection_id, $country_code, $language_code, $prompt, $prompt_type, $brand_kind, $mention_filter, $citation_filter, $competitors, $from, $to, $page, $per_page, $query, $no_result): \LLMPulse\Model\AnswersResponse
+listAnswers($project_id, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $mention_filter, $citation_filter, $competitors, $from, $to, $page, $per_page, $query, $no_result): \LLMPulse\Model\AnswersResponse
 ```
 
 List AI responses
@@ -105,6 +105,7 @@ $project_id = 56; // int | Project ID
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $prompt = 56; // int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM.
 $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-separated list: informational, navigational, commercial, transactional
@@ -120,7 +121,7 @@ $query = 'query_example'; // string | Case-insensitive full-text search inside A
 $no_result = True; // bool | Filter sentinel non-answers (no answer could be collected after all retries, or the model declined to answer, today only Gemini; excluded from platform metrics). false = only real answers, true = only sentinels, omit = both. Every item carries its own no_result flag, and a sentinel also carries no_result_reason (declined or no_answer).
 
 try {
-    $result = $apiInstance->listAnswers($project_id, $model, $collection_id, $country_code, $language_code, $prompt, $prompt_type, $brand_kind, $mention_filter, $citation_filter, $competitors, $from, $to, $page, $per_page, $query, $no_result);
+    $result = $apiInstance->listAnswers($project_id, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $mention_filter, $citation_filter, $competitors, $from, $to, $page, $per_page, $query, $no_result);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnswersApi->listAnswers: ', $e->getMessage(), PHP_EOL;
@@ -135,6 +136,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **prompt_type** | **string**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] |

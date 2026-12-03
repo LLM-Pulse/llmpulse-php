@@ -15,7 +15,7 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 ## `getSentimentTags()`
 
 ```php
-getSentimentTags($project_id, $range, $from, $to, $model, $collection_id, $country_code, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output): \LLMPulse\Model\SentimentTagsResponse
+getSentimentTags($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output): \LLMPulse\Model\SentimentTagsResponse
 ```
 
 Sentiment by tag (Growth plan or above)
@@ -46,6 +46,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $analysis = 'analysis_example'; // string | One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative
@@ -59,7 +60,7 @@ $per_page = 20; // int
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->getSentimentTags($project_id, $range, $from, $to, $model, $collection_id, $country_code, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output);
+    $result = $apiInstance->getSentimentTags($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SentimentsApi->getSentimentTags: ', $e->getMessage(), PHP_EOL;
@@ -77,6 +78,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **analysis** | **string**| One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative | [optional] |
@@ -109,7 +111,7 @@ try {
 ## `getSentimentTopics()`
 
 ```php
-getSentimentTopics($project_id, $range, $from, $to, $model, $collection_id, $country_code, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output): \LLMPulse\Model\SentimentTopicsResponse
+getSentimentTopics($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output): \LLMPulse\Model\SentimentTopicsResponse
 ```
 
 Sentiment by topic (Growth plan or above)
@@ -140,6 +142,7 @@ $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the wind
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $analysis = 'analysis_example'; // string | One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative
@@ -153,7 +156,7 @@ $per_page = 20; // int
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->getSentimentTopics($project_id, $range, $from, $to, $model, $collection_id, $country_code, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output);
+    $result = $apiInstance->getSentimentTopics($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $brand_kind, $analysis, $topic, $query, $brand, $sort, $sort_dir, $page, $per_page, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SentimentsApi->getSentimentTopics: ', $e->getMessage(), PHP_EOL;
@@ -171,6 +174,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **analysis** | **string**| One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative | [optional] |
@@ -265,7 +269,7 @@ try {
 ## `listSentimentRecords()`
 
 ```php
-listSentimentRecords($project_id, $competitor_id, $brand_only, $analysis, $model, $collection_id, $country_code, $language_code, $from, $to, $page, $per_page): \LLMPulse\Model\SentimentsResponse
+listSentimentRecords($project_id, $competitor_id, $brand_only, $analysis, $model, $collection_id, $country_code, $location_id, $language_code, $from, $to, $page, $per_page): \LLMPulse\Model\SentimentsResponse
 ```
 
 List sentiment records (Growth plan or above)
@@ -296,6 +300,7 @@ $analysis = 'analysis_example'; // string | One sentiment level or a comma-separ
 $model = 'model_example'; // string | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message.
 $collection_id = 12,34; // string | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize.
 $country_code = 'country_code_example'; // string | One ISO country code or a comma-separated list (e.g. US,GB,DE)
+$location_id = 812,none; // string | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts.
 $language_code = 'language_code_example'; // string | One ISO language code or a comma-separated list (e.g. en,es,de)
 $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM.
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it.
@@ -303,7 +308,7 @@ $page = 1; // int
 $per_page = 20; // int
 
 try {
-    $result = $apiInstance->listSentimentRecords($project_id, $competitor_id, $brand_only, $analysis, $model, $collection_id, $country_code, $language_code, $from, $to, $page, $per_page);
+    $result = $apiInstance->listSentimentRecords($project_id, $competitor_id, $brand_only, $analysis, $model, $collection_id, $country_code, $location_id, $language_code, $from, $to, $page, $per_page);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SentimentsApi->listSentimentRecords: ', $e->getMessage(), PHP_EOL;
@@ -321,6 +326,7 @@ try {
 | **model** | **string**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] |
 | **collection_id** | **string**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] |
 | **country_code** | **string**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] |
+| **location_id** | **string**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] |
 | **language_code** | **string**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] |
 | **from** | **\DateTime**| Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. | [optional] |
 | **to** | **\DateTime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. | [optional] |

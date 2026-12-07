@@ -1,6 +1,6 @@
 # LLMPulse\LocationsApi
 
-Saved geographic tracking locations (city, neighborhood or exact point) attached to prompts. Currently rolling out; accounts outside the rollout receive ERR_INTEGRATION_UNAVAILABLE.
+Saved city tracking locations attached to prompts. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation defines another base path.
 
@@ -21,7 +21,7 @@ createLocation($location_create_request): \LLMPulse\Model\LocationResponse
 
 Create a location
 
-Saves a city as a tracking location in a project from either a city name query or explicit coordinates. kind is optional and only accepts city for now. When a query matches several ambiguous places, returns 422 ERR_LOCATION_AMBIGUOUS with the candidates list in error.meta.candidates. Coordinates, kind and country_code are fixed after creation. Requires a read_write API key. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Saves a city as a tracking location in a project from either a city name query or explicit coordinates. kind is optional and only accepts city for now. When a query matches several ambiguous places, returns 422 ERR_LOCATION_AMBIGUOUS with the candidates list in error.meta.candidates. Coordinates, kind and country_code are fixed after creation. Requires a read_write API key. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -81,7 +81,7 @@ deleteLocation($project_id, $id, $delete_prompts): \LLMPulse\Model\LocationDelet
 
 Delete a location
 
-Discards a saved tracking location from a project. When tracked prompts still belong to the location, returns 409 ERR_LOCATION_IN_USE with error.meta.prompts_count unless delete_prompts=true is passed to delete those prompts first. Requires a read_write API key. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Discards a saved tracking location from a project. When tracked prompts still belong to the location, returns 409 ERR_LOCATION_IN_USE with error.meta.prompts_count unless delete_prompts=true is passed to delete those prompts first. Requires a read_write API key. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -145,7 +145,7 @@ findLocation($project_id, $query, $country_code): \LLMPulse\Model\LocationLookup
 
 Look up candidate locations
 
-Searches for candidate cities matching a query string and returns up to six normalized candidates in the canonical location format without saving them. Pass an optional country_code to narrow matches to one supported country. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Searches for candidate cities matching a query string and returns up to six normalized candidates in the canonical location format without saving them. Pass an optional country_code to narrow matches to one supported country. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -209,7 +209,7 @@ listLocations($project_id, $country_code, $output): \LLMPulse\Model\LocationsLis
 
 List locations
 
-Lists the saved tracking locations for a project, optionally narrowed by country_code, together with each location's tracked prompt count. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Lists the saved tracking locations for a project, optionally narrowed by country_code, together with each location's tracked prompt count. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 
@@ -273,7 +273,7 @@ updateLocation($id, $location_update_request): \LLMPulse\Model\LocationResponse
 
 Rename a location
 
-Renames a saved tracking location. Only label can be changed; coordinates, kind and country_code remain fixed after creation. Requires a read_write API key. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+Renames a saved tracking location. Only label can be changed; coordinates, kind and country_code remain fixed after creation. Requires a read_write API key. Not available on white-label portals (403 ERR_INTEGRATION_UNAVAILABLE).
 
 ### Example
 

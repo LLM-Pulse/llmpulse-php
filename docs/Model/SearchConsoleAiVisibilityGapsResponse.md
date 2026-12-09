@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **data_through** | **\DateTime** | Latest date Google has published for the property, or for every combined property (it lags 2-3 days). Later days are missing, not zero. | [optional]
 **min_impressions** | **int** |  | [optional]
 **unmatched_only** | **bool** |  | [optional]
-**matched_count** | **int** | Queries with at least min_impressions that match a prompt of the project, counted before unmatched_only leaves them out | [optional]
+**matched_count** | **int** | Queries with at least min_impressions that match a prompt of the project, whatever the match_type, counted before unmatched_only leaves them out | [optional]
 **page** | **int** |  | [optional]
 **per_page** | **int** |  | [optional]
 **total** | **int** | Rows in the report before paging | [optional]

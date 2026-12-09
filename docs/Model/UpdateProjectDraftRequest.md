@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **tiktok_profile_url** | **string** |  | [optional]
 **app_store_url** | **string** |  | [optional]
 **google_play_url** | **string** |  | [optional]
+**owned_media** | [**\LLMPulse\Model\UpdateProjectDraftRequestOwnedMedia**](UpdateProjectDraftRequestOwnedMedia.md) |  | [optional]
 **suggest** | **bool** |  | [optional] [default to true]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

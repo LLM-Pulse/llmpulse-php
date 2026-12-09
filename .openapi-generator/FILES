@@ -369,7 +369,6 @@ docs/Model/PromptTagsRemoveResponse.md
 docs/Model/PromptsCreateRequest.md
 docs/Model/PromptsCreateResponse.md
 docs/Model/PromptsCreateResponseDataInner.md
-docs/Model/PromptsImportFileResponse.md
 docs/Model/PromptsImportRequest.md
 docs/Model/PromptsImportRequestRowsInner.md
 docs/Model/PromptsImportResponse.md
@@ -498,6 +497,7 @@ docs/Model/UpdateCollectionRequest.md
 docs/Model/UpdateCompetitorRequest.md
 docs/Model/UpdateOwnedMediaProfilesRequest.md
 docs/Model/UpdateProjectDraftRequest.md
+docs/Model/UpdateProjectDraftRequestOwnedMedia.md
 docs/Model/UpdateProjectRequest.md
 docs/Model/UpdatePromptRequest.md
 docs/Model/UpdateRecommendationItemRequest.md
@@ -895,7 +895,6 @@ lib/Model/PromptTagsRemoveResponse.php
 lib/Model/PromptsCreateRequest.php
 lib/Model/PromptsCreateResponse.php
 lib/Model/PromptsCreateResponseDataInner.php
-lib/Model/PromptsImportFileResponse.php
 lib/Model/PromptsImportRequest.php
 lib/Model/PromptsImportRequestRowsInner.php
 lib/Model/PromptsImportResponse.php
@@ -1024,6 +1023,7 @@ lib/Model/UpdateCollectionRequest.php
 lib/Model/UpdateCompetitorRequest.php
 lib/Model/UpdateOwnedMediaProfilesRequest.php
 lib/Model/UpdateProjectDraftRequest.php
+lib/Model/UpdateProjectDraftRequestOwnedMedia.php
 lib/Model/UpdateProjectRequest.php
 lib/Model/UpdatePromptRequest.php
 lib/Model/UpdateRecommendationItemRequest.php

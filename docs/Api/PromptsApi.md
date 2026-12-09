@@ -12,7 +12,6 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 | [**deletePrompt()**](PromptsApi.md#deletePrompt) | **DELETE** /prompts/{id} | Delete a prompt |
 | [**getPromptGeneration()**](PromptsApi.md#getPromptGeneration) | **GET** /prompt_generations/{id} | Get a prompt generation run |
 | [**importPrompts()**](PromptsApi.md#importPrompts) | **POST** /prompts/import | Import prompts |
-| [**importPromptsFile()**](PromptsApi.md#importPromptsFile) | **POST** /prompts/import_file | Import prompts from a file |
 | [**listPromptExecutions()**](PromptsApi.md#listPromptExecutions) | **GET** /dimensions/prompt_executions | List prompt executions |
 | [**listPrompts()**](PromptsApi.md#listPrompts) | **GET** /dimensions/prompts | List prompts |
 | [**listQueryFanOuts()**](PromptsApi.md#listQueryFanOuts) | **GET** /dimensions/query_fan_outs | List query fan-out |
@@ -379,68 +378,6 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
-
-## `importPromptsFile()`
-
-```php
-importPromptsFile($project_id, $file): \LLMPulse\Model\PromptsImportFileResponse
-```
-
-Import prompts from a file
-
-Not available yet: until file imports are enabled, the call returns ERR_INTEGRATION_UNAVAILABLE (403). The app's CSV import with the file itself: a multipart/form-data body with project_id and the file as a part named file, a CSV or an .xlsx workbook (its first sheet) of up to 5 MB and 10,000 rows. The file is recognized by its bytes, never by its name or declared type, and formulas are never evaluated: a cell gives the value its spreadsheet saved. The columns are those of the app's import: prompt, then optional country, language and tags (separated by | or ,), under a header row or in that order; country and language take codes or names and default to the project's. Duplicates are skipped and existing prompts still get the row's tags. As in the app, the prompt limits count only the new prompts: when they would exceed the project or the plan, the call returns ERR_LIMIT_REACHED and imports nothing, so a full account can still tag the prompts it holds. A file that cannot be read returns ERR_INVALID_PARAM with error.meta.reason file_missing, file_empty or file_too_large, or a message naming the problem; rows that cannot be imported come back in row_errors, among them a row that would add a new prompt over 2,000 bytes. The MCP tool import_prompts_file takes the same file through the MCP files extension, so its rows never pass through the conversation. `tracked`, `warning` and `first_runs_wait_until` read as on POST /prompts/import. Requires a `read_write` scope API key and, for team members, create access to Prompts.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: BearerAuth
-$config = LLMPulse\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new LLMPulse\Api\PromptsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$project_id = 56; // int
-$file = '/path/to/file.txt'; // \SplFileObject | A CSV or .xlsx file (its first sheet is read) of up to 5 MB and 10,000 rows, with the columns of the app's CSV import
-
-try {
-    $result = $apiInstance->importPromptsFile($project_id, $file);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PromptsApi->importPromptsFile: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **project_id** | **int**|  | |
-| **file** | **\SplFileObject****\SplFileObject**| A CSV or .xlsx file (its first sheet is read) of up to 5 MB and 10,000 rows, with the columns of the app&#39;s CSV import | |
-
-### Return type
-
-[**\LLMPulse\Model\PromptsImportFileResponse**](../Model/PromptsImportFileResponse.md)
-
-### Authorization
-
-[BearerAuth](../../README.md#BearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: `multipart/form-data`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

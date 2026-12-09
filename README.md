@@ -205,6 +205,7 @@ Class | Method | HTTP request | Description
 *ReputationStudiesApi* | [**getStudyReport**](docs/Api/ReputationStudiesApi.md#getstudyreport) | **GET** /studies/{id}/reports/{report_id} | Get custom study report scores
 *ReputationStudiesApi* | [**listReputationReports**](docs/Api/ReputationStudiesApi.md#listreputationreports) | **GET** /reputation/reports | List reputation reports
 *ReputationStudiesApi* | [**listStudies**](docs/Api/ReputationStudiesApi.md#liststudies) | **GET** /studies | List custom AI studies
+*SearchConsoleApi* | [**getSearchConsoleAiComparison**](docs/Api/SearchConsoleApi.md#getsearchconsoleaicomparison) | **GET** /search_console/ai_comparison | Search Console Generative AI vs Classic comparison (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleAiVisibilityGaps**](docs/Api/SearchConsoleApi.md#getsearchconsoleaivisibilitygaps) | **GET** /search_console/ai_visibility_gaps | Search Console queries vs AI tracking (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleBrandSplit**](docs/Api/SearchConsoleApi.md#getsearchconsolebrandsplit) | **GET** /search_console/brand_split | Search Console branded vs non-branded split (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleCannibalization**](docs/Api/SearchConsoleApi.md#getsearchconsolecannibalization) | **GET** /search_console/cannibalization | Search Console keyword cannibalization (Growth+)
@@ -213,9 +214,11 @@ Class | Method | HTTP request | Description
 *SearchConsoleApi* | [**getSearchConsolePages**](docs/Api/SearchConsoleApi.md#getsearchconsolepages) | **GET** /search_console/pages | Top Search Console pages (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleQueries**](docs/Api/SearchConsoleApi.md#getsearchconsolequeries) | **GET** /search_console/queries | Top Search Console queries (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleRows**](docs/Api/SearchConsoleApi.md#getsearchconsolerows) | **GET** /search_console/rows | Search Console rows by several dimensions (Growth+)
+*SearchConsoleApi* | [**getSearchConsoleSchema**](docs/Api/SearchConsoleApi.md#getsearchconsoleschema) | **GET** /search_console/schema | Search Console live query format (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleSummary**](docs/Api/SearchConsoleApi.md#getsearchconsolesummary) | **GET** /search_console/summary | Search Console summary (Growth+)
 *SearchConsoleApi* | [**getSearchConsoleTimeseries**](docs/Api/SearchConsoleApi.md#getsearchconsoletimeseries) | **GET** /search_console/timeseries | Search Console time series (Growth+)
 *SearchConsoleApi* | [**listSearchConsoleProperties**](docs/Api/SearchConsoleApi.md#listsearchconsoleproperties) | **GET** /search_console/properties | List Search Console properties (Growth+)
+*SearchConsoleApi* | [**querySearchConsole**](docs/Api/SearchConsoleApi.md#querysearchconsole) | **POST** /search_console/query | Live native Search Console query (Growth+)
 *SentimentsApi* | [**getSentimentTags**](docs/Api/SentimentsApi.md#getsentimenttags) | **GET** /reports/sentiment/tags | Sentiment by tag (Growth plan or above)
 *SentimentsApi* | [**getSentimentTopics**](docs/Api/SentimentsApi.md#getsentimenttopics) | **GET** /reports/sentiment/topics | Sentiment by topic (Growth plan or above)
 *SentimentsApi* | [**listSentimentCategories**](docs/Api/SentimentsApi.md#listsentimentcategories) | **GET** /dimensions/sentiments | List sentiment categories (Growth plan or above)
@@ -602,6 +605,7 @@ Class | Method | HTTP request | Description
 - [PromptsResponse](docs/Model/PromptsResponse.md)
 - [QueryFanOutRow](docs/Model/QueryFanOutRow.md)
 - [QueryFanOutsResponse](docs/Model/QueryFanOutsResponse.md)
+- [QuerySearchConsoleRequest](docs/Model/QuerySearchConsoleRequest.md)
 - [QueryWebAnalyticsRequest](docs/Model/QueryWebAnalyticsRequest.md)
 - [RecommendationDetailResponse](docs/Model/RecommendationDetailResponse.md)
 - [RecommendationDetailResponseItemCounts](docs/Model/RecommendationDetailResponseItemCounts.md)
@@ -628,6 +632,16 @@ Class | Method | HTTP request | Description
 - [RevokeTeamInvitation200Response](docs/Model/RevokeTeamInvitation200Response.md)
 - [SampleWebhookPayloads200Response](docs/Model/SampleWebhookPayloads200Response.md)
 - [SampleWebhookPayloads200ResponseDataInner](docs/Model/SampleWebhookPayloads200ResponseDataInner.md)
+- [SearchConsoleAiComparisonPageRow](docs/Model/SearchConsoleAiComparisonPageRow.md)
+- [SearchConsoleAiComparisonResponse](docs/Model/SearchConsoleAiComparisonResponse.md)
+- [SearchConsoleAiComparisonResponsePageCoverage](docs/Model/SearchConsoleAiComparisonResponsePageCoverage.md)
+- [SearchConsoleAiComparisonResponsePrevious](docs/Model/SearchConsoleAiComparisonResponsePrevious.md)
+- [SearchConsoleAiComparisonResponsePreviousDeltas](docs/Model/SearchConsoleAiComparisonResponsePreviousDeltas.md)
+- [SearchConsoleAiComparisonResponseTotals](docs/Model/SearchConsoleAiComparisonResponseTotals.md)
+- [SearchConsoleAiComparisonSection](docs/Model/SearchConsoleAiComparisonSection.md)
+- [SearchConsoleAiComparisonSlice](docs/Model/SearchConsoleAiComparisonSlice.md)
+- [SearchConsoleAiMetrics](docs/Model/SearchConsoleAiMetrics.md)
+- [SearchConsoleAiShare](docs/Model/SearchConsoleAiShare.md)
 - [SearchConsoleAiVisibilityGapsResponse](docs/Model/SearchConsoleAiVisibilityGapsResponse.md)
 - [SearchConsoleAiVisibilityGapsResponseDataInner](docs/Model/SearchConsoleAiVisibilityGapsResponseDataInner.md)
 - [SearchConsoleBrandSplitResponse](docs/Model/SearchConsoleBrandSplitResponse.md)
@@ -648,8 +662,16 @@ Class | Method | HTTP request | Description
 - [SearchConsolePropertiesResponseDataInner](docs/Model/SearchConsolePropertiesResponseDataInner.md)
 - [SearchConsoleProperty](docs/Model/SearchConsoleProperty.md)
 - [SearchConsolePropertyError](docs/Model/SearchConsolePropertyError.md)
+- [SearchConsoleQueryResponse](docs/Model/SearchConsoleQueryResponse.md)
+- [SearchConsoleQueryResponseColumnsInner](docs/Model/SearchConsoleQueryResponseColumnsInner.md)
+- [SearchConsoleQueryResponseMetadata](docs/Model/SearchConsoleQueryResponseMetadata.md)
+- [SearchConsoleQueryResponseProperty](docs/Model/SearchConsoleQueryResponseProperty.md)
+- [SearchConsoleQueryResponseRowsInner](docs/Model/SearchConsoleQueryResponseRowsInner.md)
 - [SearchConsoleRowsResponse](docs/Model/SearchConsoleRowsResponse.md)
 - [SearchConsoleRowsResponseDataInner](docs/Model/SearchConsoleRowsResponseDataInner.md)
+- [SearchConsoleSchemaResponse](docs/Model/SearchConsoleSchemaResponse.md)
+- [SearchConsoleSchemaResponseExamplesInner](docs/Model/SearchConsoleSchemaResponseExamplesInner.md)
+- [SearchConsoleSchemaResponsePropertiesInner](docs/Model/SearchConsoleSchemaResponsePropertiesInner.md)
 - [SearchConsoleSummaryResponse](docs/Model/SearchConsoleSummaryResponse.md)
 - [SearchConsoleSummaryResponseBreakdownInner](docs/Model/SearchConsoleSummaryResponseBreakdownInner.md)
 - [SearchConsoleTimeseriesResponse](docs/Model/SearchConsoleTimeseriesResponse.md)
@@ -775,6 +797,6 @@ info@llmpulse.ai
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.116.0`
+- API version: `1.117.0`
     - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

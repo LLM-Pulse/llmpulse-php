@@ -21,6 +21,7 @@ docs/Api/HealthApi.md
 docs/Api/LocationsApi.md
 docs/Api/MentionsCitationsApi.md
 docs/Api/MetricsApi.md
+docs/Api/OnDemandAPIApi.md
 docs/Api/OwnedMediaCommunitiesApi.md
 docs/Api/ProjectsApi.md
 docs/Api/PromptsApi.md
@@ -186,6 +187,10 @@ docs/Model/CreateApiKey201Response.md
 docs/Model/CreateApiKeyRequest.md
 docs/Model/CreateCollectionRequest.md
 docs/Model/CreateCompetitorRequest.md
+docs/Model/CreateOnDemandBatchRequest.md
+docs/Model/CreateOnDemandBatchRequestBrand.md
+docs/Model/CreateOnDemandBatchRequestCompetitorsInner.md
+docs/Model/CreateOnDemandBatchRequestLocation.md
 docs/Model/CreateProjectDraftRequest.md
 docs/Model/CreateReputationReportRequest.md
 docs/Model/CreateTeamInvitation201Response.md
@@ -254,6 +259,10 @@ docs/Model/GetAccount200Response.md
 docs/Model/GetAccount200ResponseLimits.md
 docs/Model/GetAccount200ResponseRateLimits.md
 docs/Model/GetAccount200ResponseSubscription.md
+docs/Model/GetOnDemandBatch200Response.md
+docs/Model/GetOnDemandBatchResults200Response.md
+docs/Model/GetOnDemandCredits200Response.md
+docs/Model/GetOnDemandCredits200ResponseModelsInner.md
 docs/Model/IntelligenceTask.md
 docs/Model/IntelligenceTaskCreateRequest.md
 docs/Model/IntelligenceTaskProduct.md
@@ -265,6 +274,7 @@ docs/Model/IntelligenceTasksResponse.md
 docs/Model/LaunchRecommendationsRequest.md
 docs/Model/ListApiKeys200Response.md
 docs/Model/ListCompetitors200Response.md
+docs/Model/ListOnDemandBatches200Response.md
 docs/Model/ListProjects200Response.md
 docs/Model/ListTeamInvitations200Response.md
 docs/Model/ListTeamMembers200Response.md
@@ -293,6 +303,9 @@ docs/Model/MentionRecord.md
 docs/Model/MentionsResponse.md
 docs/Model/MetricsFiltersEcho.md
 docs/Model/ModelsResponse.md
+docs/Model/OnDemandBatch.md
+docs/Model/OnDemandBatchCreated.md
+docs/Model/OnDemandItem.md
 docs/Model/OwnedMediaAgeBucketShare.md
 docs/Model/OwnedMediaCitedItem.md
 docs/Model/OwnedMediaCitedItemStats.md
@@ -561,6 +574,7 @@ lib/Api/HealthApi.php
 lib/Api/LocationsApi.php
 lib/Api/MentionsCitationsApi.php
 lib/Api/MetricsApi.php
+lib/Api/OnDemandAPIApi.php
 lib/Api/OwnedMediaCommunitiesApi.php
 lib/Api/ProjectsApi.php
 lib/Api/PromptsApi.php
@@ -730,6 +744,10 @@ lib/Model/CreateApiKey201Response.php
 lib/Model/CreateApiKeyRequest.php
 lib/Model/CreateCollectionRequest.php
 lib/Model/CreateCompetitorRequest.php
+lib/Model/CreateOnDemandBatchRequest.php
+lib/Model/CreateOnDemandBatchRequestBrand.php
+lib/Model/CreateOnDemandBatchRequestCompetitorsInner.php
+lib/Model/CreateOnDemandBatchRequestLocation.php
 lib/Model/CreateProjectDraftRequest.php
 lib/Model/CreateReputationReportRequest.php
 lib/Model/CreateTeamInvitation201Response.php
@@ -798,6 +816,10 @@ lib/Model/GetAccount200Response.php
 lib/Model/GetAccount200ResponseLimits.php
 lib/Model/GetAccount200ResponseRateLimits.php
 lib/Model/GetAccount200ResponseSubscription.php
+lib/Model/GetOnDemandBatch200Response.php
+lib/Model/GetOnDemandBatchResults200Response.php
+lib/Model/GetOnDemandCredits200Response.php
+lib/Model/GetOnDemandCredits200ResponseModelsInner.php
 lib/Model/IntelligenceTask.php
 lib/Model/IntelligenceTaskCreateRequest.php
 lib/Model/IntelligenceTaskProduct.php
@@ -809,6 +831,7 @@ lib/Model/IntelligenceTasksResponse.php
 lib/Model/LaunchRecommendationsRequest.php
 lib/Model/ListApiKeys200Response.php
 lib/Model/ListCompetitors200Response.php
+lib/Model/ListOnDemandBatches200Response.php
 lib/Model/ListProjects200Response.php
 lib/Model/ListTeamInvitations200Response.php
 lib/Model/ListTeamMembers200Response.php
@@ -838,6 +861,9 @@ lib/Model/MentionsResponse.php
 lib/Model/MetricsFiltersEcho.php
 lib/Model/ModelInterface.php
 lib/Model/ModelsResponse.php
+lib/Model/OnDemandBatch.php
+lib/Model/OnDemandBatchCreated.php
+lib/Model/OnDemandItem.php
 lib/Model/OwnedMediaAgeBucketShare.php
 lib/Model/OwnedMediaCitedItem.php
 lib/Model/OwnedMediaCitedItemStats.php

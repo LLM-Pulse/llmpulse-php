@@ -59,20 +59,13 @@ $apiInstance = new LLMPulse\Api\AIAgentTrafficApi(
     new GuzzleHttp\Client(),
     $config
 );
-$project_id = 56; // int | Project ID
-$range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
-$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
-$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
-$bot = 'bot_example'; // string | Filter by bot slug (e.g. gptbot, claudebot, perplexitybot)
-$company = 'company_example'; // string | Filter by company (e.g. openai, anthropic, google)
-$group_by = 'bot'; // string
-$granularity = 'granularity_example'; // string
+$url_segmentation_create_request = new \LLMPulse\Model\UrlSegmentationCreateRequest(); // \LLMPulse\Model\UrlSegmentationCreateRequest
 
 try {
-    $result = $apiInstance->getAgentTraffic($project_id, $range, $from, $to, $bot, $company, $group_by, $granularity);
+    $result = $apiInstance->createUrlSegmentation($url_segmentation_create_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling AIAgentTrafficApi->getAgentTraffic: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling AIAgentTrafficApi->createUrlSegmentation: ', $e->getMessage(), PHP_EOL;
 }
 
 ```
@@ -83,11 +76,18 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AIAgentTrafficApi* | [**getAgentTraffic**](docs/Api/AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above, Beta)
+*AIAgentTrafficApi* | [**createUrlSegmentation**](docs/Api/AIAgentTrafficApi.md#createurlsegmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above)
+*AIAgentTrafficApi* | [**deleteUrlSegmentation**](docs/Api/AIAgentTrafficApi.md#deleteurlsegmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTraffic**](docs/Api/AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficSegments**](docs/Api/AIAgentTrafficApi.md#getagenttrafficsegments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getAiTraffic**](docs/Api/AIAgentTrafficApi.md#getaitraffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getWebAnalyticsSchema**](docs/Api/AIAgentTrafficApi.md#getwebanalyticsschema) | **GET** /web_analytics/schema | Web analytics query format (Growth+)
 *AIAgentTrafficApi* | [**listAgentBots**](docs/Api/AIAgentTrafficApi.md#listagentbots) | **GET** /dimensions/agent_bots | AI bot catalog (Scale plan or above)
+*AIAgentTrafficApi* | [**listAgentTrafficUrls**](docs/Api/AIAgentTrafficApi.md#listagenttrafficurls) | **GET** /agent_traffic/urls | Per-URL AI bot &amp; crawler traffic (Scale plan or above)
+*AIAgentTrafficApi* | [**listUrlSegmentations**](docs/Api/AIAgentTrafficApi.md#listurlsegmentations) | **GET** /url_segmentations | List Shared URL Segmentations (Scale plan or above)
+*AIAgentTrafficApi* | [**previewUrlSegmentation**](docs/Api/AIAgentTrafficApi.md#previewurlsegmentation) | **POST** /url_segmentations/preview | Preview Shared URL Segmentation rules (Scale plan or above)
 *AIAgentTrafficApi* | [**queryWebAnalytics**](docs/Api/AIAgentTrafficApi.md#querywebanalytics) | **POST** /web_analytics/query | Live web analytics query (Growth+)
+*AIAgentTrafficApi* | [**updateUrlSegmentation**](docs/Api/AIAgentTrafficApi.md#updateurlsegmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above)
 *AIModelInsightsApi* | [**getAiModelInsightsSummary**](docs/Api/AIModelInsightsApi.md#getaimodelinsightssummary) | **GET** /reports/ai_model_insights/summary | AI Model Insights summary
 *AIModelInsightsApi* | [**getAiModelPositionDistribution**](docs/Api/AIModelInsightsApi.md#getaimodelpositiondistribution) | **GET** /reports/ai_model_insights/position_distribution | Position distribution comparison
 *AIModelInsightsApi* | [**getAiOverviewResults**](docs/Api/AIModelInsightsApi.md#getaioverviewresults) | **GET** /reports/ai_model_insights/ai_overview_results | Google AI Overview result availability
@@ -280,6 +280,14 @@ Class | Method | HTTP request | Description
 - [AgentBot](docs/Model/AgentBot.md)
 - [AgentBotsResponse](docs/Model/AgentBotsResponse.md)
 - [AgentTrafficResponse](docs/Model/AgentTrafficResponse.md)
+- [AgentTrafficSegmentSummary](docs/Model/AgentTrafficSegmentSummary.md)
+- [AgentTrafficSegmentsDimension](docs/Model/AgentTrafficSegmentsDimension.md)
+- [AgentTrafficSegmentsResponse](docs/Model/AgentTrafficSegmentsResponse.md)
+- [AgentTrafficTotals](docs/Model/AgentTrafficTotals.md)
+- [AgentTrafficUrlBotCount](docs/Model/AgentTrafficUrlBotCount.md)
+- [AgentTrafficUrlRow](docs/Model/AgentTrafficUrlRow.md)
+- [AgentTrafficUrlsFacets](docs/Model/AgentTrafficUrlsFacets.md)
+- [AgentTrafficUrlsResponse](docs/Model/AgentTrafficUrlsResponse.md)
 - [AiModelCitationsRow](docs/Model/AiModelCitationsRow.md)
 - [AiModelDeclineCounts](docs/Model/AiModelDeclineCounts.md)
 - [AiModelDeclinedAnswersResponse](docs/Model/AiModelDeclinedAnswersResponse.md)
@@ -786,6 +794,19 @@ Class | Method | HTTP request | Description
 - [UrlListWithCounts](docs/Model/UrlListWithCounts.md)
 - [UrlListWithStats](docs/Model/UrlListWithStats.md)
 - [UrlListsResponse](docs/Model/UrlListsResponse.md)
+- [UrlSegmentationCondition](docs/Model/UrlSegmentationCondition.md)
+- [UrlSegmentationCreateRequest](docs/Model/UrlSegmentationCreateRequest.md)
+- [UrlSegmentationDeleteResponse](docs/Model/UrlSegmentationDeleteResponse.md)
+- [UrlSegmentationDimension](docs/Model/UrlSegmentationDimension.md)
+- [UrlSegmentationLimits](docs/Model/UrlSegmentationLimits.md)
+- [UrlSegmentationMutationResponse](docs/Model/UrlSegmentationMutationResponse.md)
+- [UrlSegmentationPreviewRequest](docs/Model/UrlSegmentationPreviewRequest.md)
+- [UrlSegmentationPreviewResponse](docs/Model/UrlSegmentationPreviewResponse.md)
+- [UrlSegmentationPreviewSegment](docs/Model/UrlSegmentationPreviewSegment.md)
+- [UrlSegmentationRule](docs/Model/UrlSegmentationRule.md)
+- [UrlSegmentationSampleUrl](docs/Model/UrlSegmentationSampleUrl.md)
+- [UrlSegmentationUpdateRequest](docs/Model/UrlSegmentationUpdateRequest.md)
+- [UrlSegmentationsListResponse](docs/Model/UrlSegmentationsListResponse.md)
 - [WebAnalyticsQueryResponse](docs/Model/WebAnalyticsQueryResponse.md)
 - [WebAnalyticsQueryResponseColumnsInner](docs/Model/WebAnalyticsQueryResponseColumnsInner.md)
 - [WebAnalyticsSchemaResponse](docs/Model/WebAnalyticsSchemaResponse.md)
@@ -814,6 +835,6 @@ info@llmpulse.ai
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.118.0`
+- API version: `1.119.0`
     - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

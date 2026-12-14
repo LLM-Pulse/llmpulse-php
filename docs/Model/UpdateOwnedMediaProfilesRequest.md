@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **instagram_extra_profile_urls** | **string[]** | FULL replacement list of extra Instagram profile URLs (at most 10); [] clears it | [optional]
 **facebook_extra_profile_urls** | **string[]** | FULL replacement list of extra Facebook Page URLs (at most 10); [] clears it | [optional]
 **tiktok_extra_profile_urls** | **string[]** | FULL replacement list of extra TikTok profile URLs (at most 10); [] clears it | [optional]
-**linkedin_extra_profile_urls** | **string[]** | FULL replacement list of extra LinkedIn company, school or showcase page URLs (at most 10); [] clears it | [optional]
+**linkedin_extra_profile_urls** | **string[]** | FULL replacement list of extra LinkedIn company, school, showcase or personal (/in/) page URLs (at most 10); [] clears it | [optional]
 **x_extra_profile_urls** | **string[]** | FULL replacement list of extra X profile URLs (at most 10); [] clears it | [optional]
 **threads_extra_profile_urls** | **string[]** | FULL replacement list of extra Threads profile URLs (at most 10); [] clears it | [optional]
 **reddit_subreddits** | **string[]** | FULL replacement list (at most 10) of subreddit names the brand owns, without r/; [] clears it | [optional]

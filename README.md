@@ -231,6 +231,26 @@ Class | Method | HTTP request | Description
 *ShoppingAdsApi* | [**listAds**](docs/Api/ShoppingAdsApi.md#listads) | **GET** /dimensions/ads | List AI ad placements
 *ShoppingAdsApi* | [**listLocalBusinesses**](docs/Api/ShoppingAdsApi.md#listlocalbusinesses) | **GET** /dimensions/local_businesses | List local businesses
 *ShoppingAdsApi* | [**listShopping**](docs/Api/ShoppingAdsApi.md#listshopping) | **GET** /dimensions/shopping | List shopping results
+*SiteCrawlerApi* | [**compareSiteCrawls**](docs/Api/SiteCrawlerApi.md#comparesitecrawls) | **GET** /site_crawls/{id}/compare | Compare two Site Crawler runs
+*SiteCrawlerApi* | [**controlSiteCrawl**](docs/Api/SiteCrawlerApi.md#controlsitecrawl) | **POST** /site_crawls/{id}/control | Control an active Site Crawler run
+*SiteCrawlerApi* | [**createSiteCrawlExport**](docs/Api/SiteCrawlerApi.md#createsitecrawlexport) | **POST** /site_crawls/{id}/exports | Create a Site Crawler bulk export
+*SiteCrawlerApi* | [**createSiteCrawlExtraction**](docs/Api/SiteCrawlerApi.md#createsitecrawlextraction) | **POST** /site_crawl_extractions | Create a custom Site Crawler extraction
+*SiteCrawlerApi* | [**deleteSiteCrawlExtraction**](docs/Api/SiteCrawlerApi.md#deletesitecrawlextraction) | **DELETE** /site_crawl_extractions/{id} | Delete a custom Site Crawler extraction
+*SiteCrawlerApi* | [**getSiteCrawl**](docs/Api/SiteCrawlerApi.md#getsitecrawl) | **GET** /site_crawls/{id} | Get a Site Crawler run summary
+*SiteCrawlerApi* | [**getSiteCrawlExport**](docs/Api/SiteCrawlerApi.md#getsitecrawlexport) | **GET** /site_crawls/{id}/exports/{export_id} | Get Site Crawler export status &amp; download URL
+*SiteCrawlerApi* | [**getSiteCrawlInlinks**](docs/Api/SiteCrawlerApi.md#getsitecrawlinlinks) | **GET** /site_crawls/{id}/inlinks | List internal body inlinks for a URL
+*SiteCrawlerApi* | [**getSiteCrawlIssues**](docs/Api/SiteCrawlerApi.md#getsitecrawlissues) | **GET** /site_crawls/{id}/issues | List Site Crawler issues (5-state diff)
+*SiteCrawlerApi* | [**getSiteCrawlLiveTelemetry**](docs/Api/SiteCrawlerApi.md#getsitecrawllivetelemetry) | **GET** /site_crawls/{id}/live | Get live Site Crawler telemetry
+*SiteCrawlerApi* | [**getSiteCrawlLogsJoin**](docs/Api/SiteCrawlerApi.md#getsitecrawllogsjoin) | **GET** /site_crawls/{id}/logs_join | Get Crawl x Logs cross-join report
+*SiteCrawlerApi* | [**getSiteCrawlPageContent**](docs/Api/SiteCrawlerApi.md#getsitecrawlpagecontent) | **GET** /site_crawls/{id}/page_content | Fetch archived page Markdown or HTML (+ optional diff)
+*SiteCrawlerApi* | [**getSiteCrawlSegments**](docs/Api/SiteCrawlerApi.md#getsitecrawlsegments) | **GET** /site_crawls/{id}/segments | Get Site Crawler metrics by URL Segment
+*SiteCrawlerApi* | [**getSiteCrawlStructure**](docs/Api/SiteCrawlerApi.md#getsitecrawlstructure) | **GET** /site_crawls/{id}/structure | Get Site Crawler structure report
+*SiteCrawlerApi* | [**inspectSiteCrawlUrl**](docs/Api/SiteCrawlerApi.md#inspectsitecrawlurl) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier)
+*SiteCrawlerApi* | [**listSiteCrawlExtractions**](docs/Api/SiteCrawlerApi.md#listsitecrawlextractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions
+*SiteCrawlerApi* | [**listSiteCrawls**](docs/Api/SiteCrawlerApi.md#listsitecrawls) | **GET** /site_crawls | List Site Crawler runs
+*SiteCrawlerApi* | [**querySiteCrawlUrls**](docs/Api/SiteCrawlerApi.md#querysitecrawlurls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB
+*SiteCrawlerApi* | [**runSiteCrawlExtractions**](docs/Api/SiteCrawlerApi.md#runsitecrawlextractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
+*SiteCrawlerApi* | [**startSiteCrawl**](docs/Api/SiteCrawlerApi.md#startsitecrawl) | **POST** /site_crawls | Start a Site Crawler run
 *SourcesCitationIntelligenceApi* | [**addUrlListEntries**](docs/Api/SourcesCitationIntelligenceApi.md#addurllistentries) | **POST** /url_lists/{id}/entries | Add entries to a URL list
 *SourcesCitationIntelligenceApi* | [**createUrlList**](docs/Api/SourcesCitationIntelligenceApi.md#createurllist) | **POST** /url_lists | Create a URL list
 *SourcesCitationIntelligenceApi* | [**deleteUrlList**](docs/Api/SourcesCitationIntelligenceApi.md#deleteurllist) | **DELETE** /url_lists/{id} | Delete a URL list
@@ -409,6 +429,7 @@ Class | Method | HTTP request | Description
 - [CollectionUpdateResponse](docs/Model/CollectionUpdateResponse.md)
 - [CollectionUpdateResponseCollection](docs/Model/CollectionUpdateResponseCollection.md)
 - [CollectionsResponse](docs/Model/CollectionsResponse.md)
+- [CompareSiteCrawls200Response](docs/Model/CompareSiteCrawls200Response.md)
 - [Competitor](docs/Model/Competitor.md)
 - [CompetitorCitationRecord](docs/Model/CompetitorCitationRecord.md)
 - [CompetitorCitationsResponse](docs/Model/CompetitorCitationsResponse.md)
@@ -423,6 +444,8 @@ Class | Method | HTTP request | Description
 - [CompetitorSuggestionsResponse](docs/Model/CompetitorSuggestionsResponse.md)
 - [CompetitorUpdateResponse](docs/Model/CompetitorUpdateResponse.md)
 - [CompetitorUpdateResponseCompetitor](docs/Model/CompetitorUpdateResponseCompetitor.md)
+- [ControlSiteCrawl200Response](docs/Model/ControlSiteCrawl200Response.md)
+- [ControlSiteCrawlRequest](docs/Model/ControlSiteCrawlRequest.md)
 - [CreateAnnotationRequest](docs/Model/CreateAnnotationRequest.md)
 - [CreateApiKey201Response](docs/Model/CreateApiKey201Response.md)
 - [CreateApiKeyRequest](docs/Model/CreateApiKeyRequest.md)
@@ -434,6 +457,10 @@ Class | Method | HTTP request | Description
 - [CreateOnDemandBatchRequestLocation](docs/Model/CreateOnDemandBatchRequestLocation.md)
 - [CreateProjectDraftRequest](docs/Model/CreateProjectDraftRequest.md)
 - [CreateReputationReportRequest](docs/Model/CreateReputationReportRequest.md)
+- [CreateSiteCrawlExport201Response](docs/Model/CreateSiteCrawlExport201Response.md)
+- [CreateSiteCrawlExportRequest](docs/Model/CreateSiteCrawlExportRequest.md)
+- [CreateSiteCrawlExtraction201Response](docs/Model/CreateSiteCrawlExtraction201Response.md)
+- [CreateSiteCrawlExtractionRequest](docs/Model/CreateSiteCrawlExtractionRequest.md)
 - [CreateTeamInvitation201Response](docs/Model/CreateTeamInvitation201Response.md)
 - [CreateTeamInvitationRequest](docs/Model/CreateTeamInvitationRequest.md)
 - [CreateTechnicalGeoReportsRequest](docs/Model/CreateTechnicalGeoReportsRequest.md)
@@ -449,6 +476,7 @@ Class | Method | HTTP request | Description
 - [CustomReportWidget](docs/Model/CustomReportWidget.md)
 - [CustomReportWidgetRef](docs/Model/CustomReportWidgetRef.md)
 - [CustomReportsResponse](docs/Model/CustomReportsResponse.md)
+- [DeleteSiteCrawlExtraction200Response](docs/Model/DeleteSiteCrawlExtraction200Response.md)
 - [DeleteWebhook200Response](docs/Model/DeleteWebhook200Response.md)
 - [FactCheckFact](docs/Model/FactCheckFact.md)
 - [FactCheckFactsResponse](docs/Model/FactCheckFactsResponse.md)
@@ -504,6 +532,15 @@ Class | Method | HTTP request | Description
 - [GetOnDemandBatchResults200Response](docs/Model/GetOnDemandBatchResults200Response.md)
 - [GetOnDemandCredits200Response](docs/Model/GetOnDemandCredits200Response.md)
 - [GetOnDemandCredits200ResponseModelsInner](docs/Model/GetOnDemandCredits200ResponseModelsInner.md)
+- [GetSiteCrawl200Response](docs/Model/GetSiteCrawl200Response.md)
+- [GetSiteCrawlInlinks200Response](docs/Model/GetSiteCrawlInlinks200Response.md)
+- [GetSiteCrawlIssues200Response](docs/Model/GetSiteCrawlIssues200Response.md)
+- [GetSiteCrawlLiveTelemetry200Response](docs/Model/GetSiteCrawlLiveTelemetry200Response.md)
+- [GetSiteCrawlLogsJoin200Response](docs/Model/GetSiteCrawlLogsJoin200Response.md)
+- [GetSiteCrawlPageContent200Response](docs/Model/GetSiteCrawlPageContent200Response.md)
+- [GetSiteCrawlSegments200Response](docs/Model/GetSiteCrawlSegments200Response.md)
+- [GetSiteCrawlStructure200Response](docs/Model/GetSiteCrawlStructure200Response.md)
+- [InspectSiteCrawlUrl200Response](docs/Model/InspectSiteCrawlUrl200Response.md)
 - [IntelligenceTask](docs/Model/IntelligenceTask.md)
 - [IntelligenceTaskCreateRequest](docs/Model/IntelligenceTaskCreateRequest.md)
 - [IntelligenceTaskProduct](docs/Model/IntelligenceTaskProduct.md)
@@ -517,6 +554,8 @@ Class | Method | HTTP request | Description
 - [ListCompetitors200Response](docs/Model/ListCompetitors200Response.md)
 - [ListOnDemandBatches200Response](docs/Model/ListOnDemandBatches200Response.md)
 - [ListProjects200Response](docs/Model/ListProjects200Response.md)
+- [ListSiteCrawlExtractions200Response](docs/Model/ListSiteCrawlExtractions200Response.md)
+- [ListSiteCrawls200Response](docs/Model/ListSiteCrawls200Response.md)
 - [ListTeamInvitations200Response](docs/Model/ListTeamInvitations200Response.md)
 - [ListTeamMembers200Response](docs/Model/ListTeamMembers200Response.md)
 - [ListWebhooks200Response](docs/Model/ListWebhooks200Response.md)
@@ -631,6 +670,8 @@ Class | Method | HTTP request | Description
 - [QueryFanOutRow](docs/Model/QueryFanOutRow.md)
 - [QueryFanOutsResponse](docs/Model/QueryFanOutsResponse.md)
 - [QuerySearchConsoleRequest](docs/Model/QuerySearchConsoleRequest.md)
+- [QuerySiteCrawlUrls200Response](docs/Model/QuerySiteCrawlUrls200Response.md)
+- [QuerySiteCrawlUrlsRequest](docs/Model/QuerySiteCrawlUrlsRequest.md)
 - [QueryWebAnalyticsRequest](docs/Model/QueryWebAnalyticsRequest.md)
 - [RecommendationDetailResponse](docs/Model/RecommendationDetailResponse.md)
 - [RecommendationDetailResponseItemCounts](docs/Model/RecommendationDetailResponseItemCounts.md)
@@ -655,6 +696,7 @@ Class | Method | HTTP request | Description
 - [ReputationReportsResponse](docs/Model/ReputationReportsResponse.md)
 - [RevokeApiKey200Response](docs/Model/RevokeApiKey200Response.md)
 - [RevokeTeamInvitation200Response](docs/Model/RevokeTeamInvitation200Response.md)
+- [RunSiteCrawlExtractions200Response](docs/Model/RunSiteCrawlExtractions200Response.md)
 - [SampleWebhookPayloads200Response](docs/Model/SampleWebhookPayloads200Response.md)
 - [SampleWebhookPayloads200ResponseDataInner](docs/Model/SampleWebhookPayloads200ResponseDataInner.md)
 - [SearchConsoleAiComparisonPageRow](docs/Model/SearchConsoleAiComparisonPageRow.md)
@@ -725,6 +767,9 @@ Class | Method | HTTP request | Description
 - [SovResponseOverTimeInner](docs/Model/SovResponseOverTimeInner.md)
 - [SovResponsePeriodsInner](docs/Model/SovResponsePeriodsInner.md)
 - [SovResponseSample](docs/Model/SovResponseSample.md)
+- [StartSiteCrawl200Response](docs/Model/StartSiteCrawl200Response.md)
+- [StartSiteCrawl201Response](docs/Model/StartSiteCrawl201Response.md)
+- [StartSiteCrawlRequest](docs/Model/StartSiteCrawlRequest.md)
 - [StoreConnectionResponse](docs/Model/StoreConnectionResponse.md)
 - [StoreConnectionResponseAccount](docs/Model/StoreConnectionResponseAccount.md)
 - [StoreConnectionResponseCandidatesInner](docs/Model/StoreConnectionResponseCandidatesInner.md)
@@ -836,6 +881,6 @@ info@llmpulse.ai
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.121.0`
+- API version: `1.122.0`
     - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

@@ -30,6 +30,7 @@ docs/Api/ReputationStudiesApi.md
 docs/Api/SearchConsoleApi.md
 docs/Api/SentimentsApi.md
 docs/Api/ShoppingAdsApi.md
+docs/Api/SiteCrawlerApi.md
 docs/Api/SourcesCitationIntelligenceApi.md
 docs/Api/StoreIntegrationsApi.md
 docs/Api/TeamApi.md
@@ -176,6 +177,7 @@ docs/Model/CollectionDeleteResponse.md
 docs/Model/CollectionUpdateResponse.md
 docs/Model/CollectionUpdateResponseCollection.md
 docs/Model/CollectionsResponse.md
+docs/Model/CompareSiteCrawls200Response.md
 docs/Model/Competitor.md
 docs/Model/CompetitorCitationRecord.md
 docs/Model/CompetitorCitationsResponse.md
@@ -190,6 +192,8 @@ docs/Model/CompetitorSuggestion.md
 docs/Model/CompetitorSuggestionsResponse.md
 docs/Model/CompetitorUpdateResponse.md
 docs/Model/CompetitorUpdateResponseCompetitor.md
+docs/Model/ControlSiteCrawl200Response.md
+docs/Model/ControlSiteCrawlRequest.md
 docs/Model/CreateAnnotationRequest.md
 docs/Model/CreateApiKey201Response.md
 docs/Model/CreateApiKeyRequest.md
@@ -201,6 +205,10 @@ docs/Model/CreateOnDemandBatchRequestCompetitorsInner.md
 docs/Model/CreateOnDemandBatchRequestLocation.md
 docs/Model/CreateProjectDraftRequest.md
 docs/Model/CreateReputationReportRequest.md
+docs/Model/CreateSiteCrawlExport201Response.md
+docs/Model/CreateSiteCrawlExportRequest.md
+docs/Model/CreateSiteCrawlExtraction201Response.md
+docs/Model/CreateSiteCrawlExtractionRequest.md
 docs/Model/CreateTeamInvitation201Response.md
 docs/Model/CreateTeamInvitationRequest.md
 docs/Model/CreateTechnicalGeoReportsRequest.md
@@ -216,6 +224,7 @@ docs/Model/CustomReportSummary.md
 docs/Model/CustomReportWidget.md
 docs/Model/CustomReportWidgetRef.md
 docs/Model/CustomReportsResponse.md
+docs/Model/DeleteSiteCrawlExtraction200Response.md
 docs/Model/DeleteWebhook200Response.md
 docs/Model/FactCheckFact.md
 docs/Model/FactCheckFactsResponse.md
@@ -271,6 +280,15 @@ docs/Model/GetOnDemandBatch200Response.md
 docs/Model/GetOnDemandBatchResults200Response.md
 docs/Model/GetOnDemandCredits200Response.md
 docs/Model/GetOnDemandCredits200ResponseModelsInner.md
+docs/Model/GetSiteCrawl200Response.md
+docs/Model/GetSiteCrawlInlinks200Response.md
+docs/Model/GetSiteCrawlIssues200Response.md
+docs/Model/GetSiteCrawlLiveTelemetry200Response.md
+docs/Model/GetSiteCrawlLogsJoin200Response.md
+docs/Model/GetSiteCrawlPageContent200Response.md
+docs/Model/GetSiteCrawlSegments200Response.md
+docs/Model/GetSiteCrawlStructure200Response.md
+docs/Model/InspectSiteCrawlUrl200Response.md
 docs/Model/IntelligenceTask.md
 docs/Model/IntelligenceTaskCreateRequest.md
 docs/Model/IntelligenceTaskProduct.md
@@ -284,6 +302,8 @@ docs/Model/ListApiKeys200Response.md
 docs/Model/ListCompetitors200Response.md
 docs/Model/ListOnDemandBatches200Response.md
 docs/Model/ListProjects200Response.md
+docs/Model/ListSiteCrawlExtractions200Response.md
+docs/Model/ListSiteCrawls200Response.md
 docs/Model/ListTeamInvitations200Response.md
 docs/Model/ListTeamMembers200Response.md
 docs/Model/ListWebhooks200Response.md
@@ -398,6 +418,8 @@ docs/Model/PromptsResponse.md
 docs/Model/QueryFanOutRow.md
 docs/Model/QueryFanOutsResponse.md
 docs/Model/QuerySearchConsoleRequest.md
+docs/Model/QuerySiteCrawlUrls200Response.md
+docs/Model/QuerySiteCrawlUrlsRequest.md
 docs/Model/QueryWebAnalyticsRequest.md
 docs/Model/RecommendationDetailResponse.md
 docs/Model/RecommendationDetailResponseItemCounts.md
@@ -422,6 +444,7 @@ docs/Model/ReputationReportSummary.md
 docs/Model/ReputationReportsResponse.md
 docs/Model/RevokeApiKey200Response.md
 docs/Model/RevokeTeamInvitation200Response.md
+docs/Model/RunSiteCrawlExtractions200Response.md
 docs/Model/SampleWebhookPayloads200Response.md
 docs/Model/SampleWebhookPayloads200ResponseDataInner.md
 docs/Model/SearchConsoleAiComparisonPageRow.md
@@ -492,6 +515,9 @@ docs/Model/SovResponseOthersInner.md
 docs/Model/SovResponseOverTimeInner.md
 docs/Model/SovResponsePeriodsInner.md
 docs/Model/SovResponseSample.md
+docs/Model/StartSiteCrawl200Response.md
+docs/Model/StartSiteCrawl201Response.md
+docs/Model/StartSiteCrawlRequest.md
 docs/Model/StoreConnectionResponse.md
 docs/Model/StoreConnectionResponseAccount.md
 docs/Model/StoreConnectionResponseCandidatesInner.md
@@ -605,6 +631,7 @@ lib/Api/ReputationStudiesApi.php
 lib/Api/SearchConsoleApi.php
 lib/Api/SentimentsApi.php
 lib/Api/ShoppingAdsApi.php
+lib/Api/SiteCrawlerApi.php
 lib/Api/SourcesCitationIntelligenceApi.php
 lib/Api/StoreIntegrationsApi.php
 lib/Api/TeamApi.php
@@ -755,6 +782,7 @@ lib/Model/CollectionDeleteResponse.php
 lib/Model/CollectionUpdateResponse.php
 lib/Model/CollectionUpdateResponseCollection.php
 lib/Model/CollectionsResponse.php
+lib/Model/CompareSiteCrawls200Response.php
 lib/Model/Competitor.php
 lib/Model/CompetitorCitationRecord.php
 lib/Model/CompetitorCitationsResponse.php
@@ -769,6 +797,8 @@ lib/Model/CompetitorSuggestion.php
 lib/Model/CompetitorSuggestionsResponse.php
 lib/Model/CompetitorUpdateResponse.php
 lib/Model/CompetitorUpdateResponseCompetitor.php
+lib/Model/ControlSiteCrawl200Response.php
+lib/Model/ControlSiteCrawlRequest.php
 lib/Model/CreateAnnotationRequest.php
 lib/Model/CreateApiKey201Response.php
 lib/Model/CreateApiKeyRequest.php
@@ -780,6 +810,10 @@ lib/Model/CreateOnDemandBatchRequestCompetitorsInner.php
 lib/Model/CreateOnDemandBatchRequestLocation.php
 lib/Model/CreateProjectDraftRequest.php
 lib/Model/CreateReputationReportRequest.php
+lib/Model/CreateSiteCrawlExport201Response.php
+lib/Model/CreateSiteCrawlExportRequest.php
+lib/Model/CreateSiteCrawlExtraction201Response.php
+lib/Model/CreateSiteCrawlExtractionRequest.php
 lib/Model/CreateTeamInvitation201Response.php
 lib/Model/CreateTeamInvitationRequest.php
 lib/Model/CreateTechnicalGeoReportsRequest.php
@@ -795,6 +829,7 @@ lib/Model/CustomReportSummary.php
 lib/Model/CustomReportWidget.php
 lib/Model/CustomReportWidgetRef.php
 lib/Model/CustomReportsResponse.php
+lib/Model/DeleteSiteCrawlExtraction200Response.php
 lib/Model/DeleteWebhook200Response.php
 lib/Model/FactCheckFact.php
 lib/Model/FactCheckFactsResponse.php
@@ -850,6 +885,15 @@ lib/Model/GetOnDemandBatch200Response.php
 lib/Model/GetOnDemandBatchResults200Response.php
 lib/Model/GetOnDemandCredits200Response.php
 lib/Model/GetOnDemandCredits200ResponseModelsInner.php
+lib/Model/GetSiteCrawl200Response.php
+lib/Model/GetSiteCrawlInlinks200Response.php
+lib/Model/GetSiteCrawlIssues200Response.php
+lib/Model/GetSiteCrawlLiveTelemetry200Response.php
+lib/Model/GetSiteCrawlLogsJoin200Response.php
+lib/Model/GetSiteCrawlPageContent200Response.php
+lib/Model/GetSiteCrawlSegments200Response.php
+lib/Model/GetSiteCrawlStructure200Response.php
+lib/Model/InspectSiteCrawlUrl200Response.php
 lib/Model/IntelligenceTask.php
 lib/Model/IntelligenceTaskCreateRequest.php
 lib/Model/IntelligenceTaskProduct.php
@@ -863,6 +907,8 @@ lib/Model/ListApiKeys200Response.php
 lib/Model/ListCompetitors200Response.php
 lib/Model/ListOnDemandBatches200Response.php
 lib/Model/ListProjects200Response.php
+lib/Model/ListSiteCrawlExtractions200Response.php
+lib/Model/ListSiteCrawls200Response.php
 lib/Model/ListTeamInvitations200Response.php
 lib/Model/ListTeamMembers200Response.php
 lib/Model/ListWebhooks200Response.php
@@ -978,6 +1024,8 @@ lib/Model/PromptsResponse.php
 lib/Model/QueryFanOutRow.php
 lib/Model/QueryFanOutsResponse.php
 lib/Model/QuerySearchConsoleRequest.php
+lib/Model/QuerySiteCrawlUrls200Response.php
+lib/Model/QuerySiteCrawlUrlsRequest.php
 lib/Model/QueryWebAnalyticsRequest.php
 lib/Model/RecommendationDetailResponse.php
 lib/Model/RecommendationDetailResponseItemCounts.php
@@ -1002,6 +1050,7 @@ lib/Model/ReputationReportSummary.php
 lib/Model/ReputationReportsResponse.php
 lib/Model/RevokeApiKey200Response.php
 lib/Model/RevokeTeamInvitation200Response.php
+lib/Model/RunSiteCrawlExtractions200Response.php
 lib/Model/SampleWebhookPayloads200Response.php
 lib/Model/SampleWebhookPayloads200ResponseDataInner.php
 lib/Model/SearchConsoleAiComparisonPageRow.php
@@ -1072,6 +1121,9 @@ lib/Model/SovResponseOthersInner.php
 lib/Model/SovResponseOverTimeInner.php
 lib/Model/SovResponsePeriodsInner.php
 lib/Model/SovResponseSample.php
+lib/Model/StartSiteCrawl200Response.php
+lib/Model/StartSiteCrawl201Response.php
+lib/Model/StartSiteCrawlRequest.php
 lib/Model/StoreConnectionResponse.php
 lib/Model/StoreConnectionResponseAccount.php
 lib/Model/StoreConnectionResponseCandidatesInner.php

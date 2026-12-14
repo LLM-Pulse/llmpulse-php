@@ -9,5 +9,6 @@ Name | Type | Description | Notes
 **dsl_source** | **string** |  | [optional]
 **strip_www** | **bool** |  | [optional] [default to true]
 **other_label** | **string** |  | [optional]
+**suggest_unmatched** | **bool** | When true, generates validated additive AI rule suggestions covering unmatched URLs while keeping existing rules intact. | [optional] [default to false]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

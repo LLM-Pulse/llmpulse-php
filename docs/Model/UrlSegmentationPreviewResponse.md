@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **dsl_source** | **string** |  | [optional]
 **segments** | [**\LLMPulse\Model\UrlSegmentationPreviewSegment[]**](UrlSegmentationPreviewSegment.md) |  | [optional]
 **unmatched_urls** | [**\LLMPulse\Model\UrlSegmentationSampleUrl[]**](UrlSegmentationSampleUrl.md) |  | [optional]
+**suggested_additions** | [**\LLMPulse\Model\UrlSegmentationSuggestedAddition[]**](UrlSegmentationSuggestedAddition.md) | Present when suggest_unmatched&#x3D;true; validated additive AI rule suggestions covering unmatched URLs. | [optional]
 **request_id** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

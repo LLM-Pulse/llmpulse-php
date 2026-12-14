@@ -662,7 +662,7 @@ previewUrlSegmentation($url_segmentation_preview_request): \LLMPulse\Model\UrlSe
 
 Preview Shared URL Segmentation rules (Scale plan or above)
 
-Evaluates candidate Shared URL Segmentation rules or Segment Language DSL (dsl_source) against real project URLs (up to 50,000 log URLs or owned cited URLs) without saving. Returns per-segment URL and request coverage, sample matched URLs, and top unmatched URLs so rules can be refined before saving. Read-only POST: works with read-only API keys. Requires the Scale plan or above and Project Settings read permission for team members.
+Evaluates candidate Shared URL Segmentation rules or Segment Language DSL (dsl_source) against real project URLs (up to 50,000 log URLs or owned cited URLs) without saving. Returns per-segment URL and request coverage, sample matched URLs, and top unmatched URLs. Pass suggest_unmatched=true to receive validated additive AI rule suggestions (new_rule or extend_rule) covering unmatched URLs while keeping existing rules intact (requires an active spendable account, Project Settings update permission for team members, and is unavailable on client portals). Read-only POST: works with read-only API keys. Requires the Scale plan or above and Project Settings read permission for team members.
 
 ### Example
 

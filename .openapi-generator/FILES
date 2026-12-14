@@ -572,6 +572,7 @@ docs/Model/UrlSegmentationPreviewResponse.md
 docs/Model/UrlSegmentationPreviewSegment.md
 docs/Model/UrlSegmentationRule.md
 docs/Model/UrlSegmentationSampleUrl.md
+docs/Model/UrlSegmentationSuggestedAddition.md
 docs/Model/UrlSegmentationUpdateRequest.md
 docs/Model/UrlSegmentationsListResponse.md
 docs/Model/WebAnalyticsQueryResponse.md
@@ -1151,6 +1152,7 @@ lib/Model/UrlSegmentationPreviewResponse.php
 lib/Model/UrlSegmentationPreviewSegment.php
 lib/Model/UrlSegmentationRule.php
 lib/Model/UrlSegmentationSampleUrl.php
+lib/Model/UrlSegmentationSuggestedAddition.php
 lib/Model/UrlSegmentationUpdateRequest.php
 lib/Model/UrlSegmentationsListResponse.php
 lib/Model/WebAnalyticsQueryResponse.php

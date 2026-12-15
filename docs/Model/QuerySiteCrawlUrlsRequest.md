@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **project_id** | **int** |  |
 **filter_groups** | **object[][]** |  | [optional]
 **preset** | **string** |  | [optional]
+**issue_code** | **string** |  | [optional]
 **nl_query** | **string** |  | [optional]
 **search** | **string** |  | [optional]
 **dimension_id** | **int** |  | [optional]

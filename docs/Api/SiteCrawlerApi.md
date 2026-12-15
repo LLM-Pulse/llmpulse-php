@@ -889,7 +889,7 @@ try {
 ## `getSiteCrawlStructure()`
 
 ```php
-getSiteCrawlStructure($id, $project_id, $section, $logs_days, $limit, $offset, $output): \LLMPulse\Model\GetSiteCrawlStructure200Response
+getSiteCrawlStructure($id, $project_id, $section, $compare_run_id, $logs_days, $limit, $offset, $output): \LLMPulse\Model\GetSiteCrawlStructure200Response
 ```
 
 Get Site Crawler structure report
@@ -916,13 +916,14 @@ $apiInstance = new LLMPulse\Api\SiteCrawlerApi(
 $id = 'id_example'; // string
 $project_id = 56; // int | Project ID
 $section = 'robots'; // string
+$compare_run_id = 'compare_run_id_example'; // string
 $logs_days = 30; // int
 $limit = 50; // int
 $offset = 0; // int
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
-    $result = $apiInstance->getSiteCrawlStructure($id, $project_id, $section, $logs_days, $limit, $offset, $output);
+    $result = $apiInstance->getSiteCrawlStructure($id, $project_id, $section, $compare_run_id, $logs_days, $limit, $offset, $output);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SiteCrawlerApi->getSiteCrawlStructure: ', $e->getMessage(), PHP_EOL;
@@ -936,6 +937,7 @@ try {
 | **id** | **string**|  | |
 | **project_id** | **int**| Project ID | |
 | **section** | **string**|  | [optional] [default to &#39;robots&#39;] |
+| **compare_run_id** | **string**|  | [optional] |
 | **logs_days** | **int**|  | [optional] [default to 30] |
 | **limit** | **int**|  | [optional] [default to 50] |
 | **offset** | **int**|  | [optional] [default to 0] |

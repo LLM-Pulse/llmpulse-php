@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **section** | **string** |  |
 **summary** | **object** |  | [optional]
 **robots_diff** | **object** |  | [optional]
+**languages** | **object[]** |  | [optional]
+**near_clusters** | **object[]** |  | [optional]
+**sampled_items** | **object[]** |  | [optional]
 **total** | **int** |  |
 **data** | **object[]** |  |
 **request_id** | **string** |  |

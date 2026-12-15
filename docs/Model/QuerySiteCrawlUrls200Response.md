@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **total** | **int** |  |
 **limit** | **int** |  | [optional]
 **offset** | **int** |  | [optional]
-**query_ms** | **int** |  | [optional]
-**compiled_filters** | **object[]** |  | [optional]
+**query_ms** | **float** |  | [optional]
+**compiled_filters** | **string[]** |  | [optional]
 **data** | **object[]** |  |
 **request_id** | **string** |  |
 

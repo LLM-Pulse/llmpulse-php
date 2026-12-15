@@ -9,6 +9,7 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 | [**createCompetitor()**](CompetitorsApi.md#createCompetitor) | **POST** /competitors | Add a competitor |
 | [**deleteCompetitor()**](CompetitorsApi.md#deleteCompetitor) | **DELETE** /competitors/{id} | Delete a competitor |
 | [**getCompetitorDetails()**](CompetitorsApi.md#getCompetitorDetails) | **GET** /dimensions/competitors/{id} | Competitor details |
+| [**listCompetitorContent()**](CompetitorsApi.md#listCompetitorContent) | **GET** /competitors/content | List newly published competitor pages |
 | [**listCompetitorSuggestions()**](CompetitorsApi.md#listCompetitorSuggestions) | **GET** /competitors/suggestions | List competitor suggestions |
 | [**listCompetitors()**](CompetitorsApi.md#listCompetitors) | **GET** /dimensions/competitors | List competitors |
 | [**updateCompetitor()**](CompetitorsApi.md#updateCompetitor) | **PATCH** /competitors/{id} | Update a competitor |
@@ -182,6 +183,82 @@ try {
 ### Return type
 
 [**\LLMPulse\Model\CompetitorDetails**](../Model/CompetitorDetails.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listCompetitorContent()`
+
+```php
+listCompetitorContent($project_id, $range, $from, $to, $competitor_id, $cited, $page, $per_page, $output): \LLMPulse\Model\CompetitorContentResponse
+```
+
+List newly published competitor pages
+
+Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project's AI answers already cite each page (`cited`, `citations_count`), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires GEO Audits read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass `competitor_id` to filter to a specific competitor).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = LLMPulse\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LLMPulse\Api\CompetitorsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$project_id = 56; // int | Project ID
+$range = 56; // int | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30.
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today.
+$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End date (YYYY-MM-DD), inclusive. Defaults to today.
+$competitor_id = 56; // int | Filter newly published pages to one tracked competitor id in the project.
+$cited = True; // bool | When true, returns only newly published competitor pages already cited in this project's AI answers; when false, returns only uncited pages.
+$page = 1; // int
+$per_page = 20; // int
+$output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
+
+try {
+    $result = $apiInstance->listCompetitorContent($project_id, $range, $from, $to, $competitor_id, $cited, $page, $per_page, $output);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CompetitorsApi->listCompetitorContent: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **project_id** | **int**| Project ID | |
+| **range** | **int**| Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. | [optional] |
+| **from** | **\DateTime**| Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] |
+| **to** | **\DateTime**| End date (YYYY-MM-DD), inclusive. Defaults to today. | [optional] |
+| **competitor_id** | **int**| Filter newly published pages to one tracked competitor id in the project. | [optional] |
+| **cited** | **bool**| When true, returns only newly published competitor pages already cited in this project&#39;s AI answers; when false, returns only uncited pages. | [optional] |
+| **page** | **int**|  | [optional] [default to 1] |
+| **per_page** | **int**|  | [optional] [default to 20] |
+| **output** | **string**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
+
+### Return type
+
+[**\LLMPulse\Model\CompetitorContentResponse**](../Model/CompetitorContentResponse.md)
 
 ### Authorization
 

@@ -181,6 +181,10 @@ docs/Model/CompareSiteCrawls200Response.md
 docs/Model/Competitor.md
 docs/Model/CompetitorCitationRecord.md
 docs/Model/CompetitorCitationsResponse.md
+docs/Model/CompetitorContentKpis.md
+docs/Model/CompetitorContentPage.md
+docs/Model/CompetitorContentResponse.md
+docs/Model/CompetitorContentSiteStatus.md
 docs/Model/CompetitorCreateResponse.md
 docs/Model/CompetitorCreateResponseCompetitor.md
 docs/Model/CompetitorDeleteResponse.md
@@ -786,6 +790,10 @@ lib/Model/CompareSiteCrawls200Response.php
 lib/Model/Competitor.php
 lib/Model/CompetitorCitationRecord.php
 lib/Model/CompetitorCitationsResponse.php
+lib/Model/CompetitorContentKpis.php
+lib/Model/CompetitorContentPage.php
+lib/Model/CompetitorContentResponse.php
+lib/Model/CompetitorContentSiteStatus.php
 lib/Model/CompetitorCreateResponse.php
 lib/Model/CompetitorCreateResponseCompetitor.php
 lib/Model/CompetitorDeleteResponse.php

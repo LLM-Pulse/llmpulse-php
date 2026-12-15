@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **domain** | **string** |  | [optional]
 **title** | **string** |  | [optional]
 **ownership** | **string** |  | [optional]
-**verdict** | **string** | states_wrong: the page states the error; both: it states the error and the truth | [optional]
-**cited_in** | **int** | Answers that cite the page next to the error | [optional]
+**verdict** | **string** |  | [optional]
+**cited_in** | **int** |  | [optional]
 **quote** | **string** |  | [optional]
 **action** | **string** |  | [optional]
 

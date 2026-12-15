@@ -5,9 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **int** |  |
-**enabled** | **bool** | Fact Check is on for the project. When false data is empty. |
-**from** | **\DateTime** |  | [optional]
-**to** | **\DateTime** |  | [optional]
+**enabled** | **bool** |  |
+**run_id** | **int** |  | [optional]
 **filters** | [**\LLMPulse\Model\FactCheckFindingsResponseFilters**](FactCheckFindingsResponseFilters.md) |  | [optional]
 **page** | **int** |  | [optional]
 **per_page** | **int** |  | [optional]

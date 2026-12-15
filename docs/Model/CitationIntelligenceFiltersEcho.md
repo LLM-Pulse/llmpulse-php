@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **key** | **string** | The group key, as matched | [optional]
 **query** | **string** |  | [optional]
 **source_type** | **string** |  | [optional]
+**inline_only** | **bool** |  | [optional]
 **sentiment** | **string** |  | [optional]
 **content_gap** | **string** |  | [optional]
 

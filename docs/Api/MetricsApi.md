@@ -469,12 +469,12 @@ try {
 ## `getTopSources()`
 
 ```php
-getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $page, $per_page, $output, $collection_ids, $domains): \LLMPulse\Model\TopSourcesResponse
+getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $source_type, $inline_only, $page, $per_page, $output, $collection_ids, $domains): \LLMPulse\Model\TopSourcesResponse
 ```
 
 Top cited sources
 
-Registrable domains most frequently cited in AI responses for the project, including visible citations and background source references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
+Registrable domains most frequently cited in AI responses for the project, including visible inline citations (position >= 1) and background source references (position 0, consulted without a visible inline link) unless inline_only=true. Filter by source_type (owned, competitor, third_party, social_media, own_domain, ugc, background) and combine with inline_only=true to exclude background references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
 
 ### Example
 
@@ -507,6 +507,8 @@ $prompt_type = 'prompt_type_example'; // string | One prompt type or a comma-sep
 $brand_kind = 'brand_kind_example'; // string | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default.
 $sort = 'total_responses'; // string
 $query = 'query_example'; // string | Filter domains by case-insensitive partial match
+$source_type = 'source_type_example'; // string | Filter by source ownership or classification list (background keeps position-0 unlinked sources only).
+$inline_only = false; // bool | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only.
 $page = 1; // int
 $per_page = 20; // int
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
@@ -514,7 +516,7 @@ $collection_ids = array(56); // int[] | Tags (collections) to include at once, a
 $domains = array('domains_example'); // string[] | Restrict the result to these exact domains, case-insensitive: one domain or a comma-separated list, e.g. domains=wikipedia.org,reddit.com. The bracket form domains[]=wikipedia.org&domains[]=reddit.com is also accepted.
 
 try {
-    $result = $apiInstance->getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $page, $per_page, $output, $collection_ids, $domains);
+    $result = $apiInstance->getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $source_type, $inline_only, $page, $per_page, $output, $collection_ids, $domains);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MetricsApi->getTopSources: ', $e->getMessage(), PHP_EOL;
@@ -539,6 +541,8 @@ try {
 | **brand_kind** | **string**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] |
 | **sort** | **string**|  | [optional] [default to &#39;total_responses&#39;] |
 | **query** | **string**| Filter domains by case-insensitive partial match | [optional] |
+| **source_type** | **string**| Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [optional] |
+| **inline_only** | **bool**| When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [optional] [default to false] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **per_page** | **int**|  | [optional] [default to 20] |
 | **output** | **string**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |

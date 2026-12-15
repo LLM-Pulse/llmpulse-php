@@ -19,5 +19,7 @@ Name | Type | Description | Notes
 **competitors** | **int[]** | Competitor ids from the competitors parameter; empty when it was not given | [optional]
 **include_project** | **bool** |  | [optional]
 **query** | **string** | Only present when a query filter was given | [optional]
+**source_type** | **string** | Only present when a source_type filter was given | [optional]
+**inline_only** | **bool** | Only present when inline_only&#x3D;true was given | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

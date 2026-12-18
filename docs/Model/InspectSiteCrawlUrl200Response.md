@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **logs_by_bot** | **object[]** |  | [optional]
 **ai_citations** | **object** |  | [optional]
 **has_html_archive** | **bool** |  | [optional]
+**has_rendered_html** | **bool** |  | [optional]
 **js_parity** | **object** |  | [optional]
 **crux** | **object** |  | [optional]
 **request_id** | **string** |  |

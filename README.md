@@ -59,13 +59,13 @@ $apiInstance = new LLMPulse\Api\AIAgentTrafficApi(
     new GuzzleHttp\Client(),
     $config
 );
-$url_segmentation_create_request = new \LLMPulse\Model\UrlSegmentationCreateRequest(); // \LLMPulse\Model\UrlSegmentationCreateRequest
+$agent_traffic_export_create_request = new \LLMPulse\Model\AgentTrafficExportCreateRequest(); // \LLMPulse\Model\AgentTrafficExportCreateRequest
 
 try {
-    $result = $apiInstance->createUrlSegmentation($url_segmentation_create_request);
+    $result = $apiInstance->createAgentTrafficExport($agent_traffic_export_create_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling AIAgentTrafficApi->createUrlSegmentation: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling AIAgentTrafficApi->createAgentTrafficExport: ', $e->getMessage(), PHP_EOL;
 }
 
 ```
@@ -76,9 +76,13 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AIAgentTrafficApi* | [**createAgentTrafficExport**](docs/Api/AIAgentTrafficApi.md#createagenttrafficexport) | **POST** /agent_traffic/exports | Create an Agent Analytics bulk export (Scale plan or above)
 *AIAgentTrafficApi* | [**createUrlSegmentation**](docs/Api/AIAgentTrafficApi.md#createurlsegmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above)
 *AIAgentTrafficApi* | [**deleteUrlSegmentation**](docs/Api/AIAgentTrafficApi.md#deleteurlsegmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above)
 *AIAgentTrafficApi* | [**getAgentTraffic**](docs/Api/AIAgentTrafficApi.md#getagenttraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficDiagnostics**](docs/Api/AIAgentTrafficApi.md#getagenttrafficdiagnostics) | **GET** /agent_traffic/diagnostics | Agent crawl diagnostics &amp; waste audit (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficExport**](docs/Api/AIAgentTrafficApi.md#getagenttrafficexport) | **GET** /agent_traffic/exports/{export_id} | Get an Agent Analytics export status &amp; download URL (Scale plan or above)
+*AIAgentTrafficApi* | [**getAgentTrafficReferrals**](docs/Api/AIAgentTrafficApi.md#getagenttrafficreferrals) | **GET** /agent_traffic/referrals | Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
 *AIAgentTrafficApi* | [**getAgentTrafficSegments**](docs/Api/AIAgentTrafficApi.md#getagenttrafficsegments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getAiTraffic**](docs/Api/AIAgentTrafficApi.md#getaitraffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above)
 *AIAgentTrafficApi* | [**getWebAnalyticsSchema**](docs/Api/AIAgentTrafficApi.md#getwebanalyticsschema) | **GET** /web_analytics/schema | Web analytics query format (Growth+)
@@ -251,7 +255,7 @@ Class | Method | HTTP request | Description
 *SiteCrawlerApi* | [**inspectSiteCrawlUrl**](docs/Api/SiteCrawlerApi.md#inspectsitecrawlurl) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier)
 *SiteCrawlerApi* | [**listSiteCrawlExtractions**](docs/Api/SiteCrawlerApi.md#listsitecrawlextractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions
 *SiteCrawlerApi* | [**listSiteCrawls**](docs/Api/SiteCrawlerApi.md#listsitecrawls) | **GET** /site_crawls | List Site Crawler runs
-*SiteCrawlerApi* | [**querySiteCrawlUrls**](docs/Api/SiteCrawlerApi.md#querysitecrawlurls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB
+*SiteCrawlerApi* | [**querySiteCrawlUrls**](docs/Api/SiteCrawlerApi.md#querysitecrawlurls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs
 *SiteCrawlerApi* | [**runSiteCrawlExtractions**](docs/Api/SiteCrawlerApi.md#runsitecrawlextractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
 *SiteCrawlerApi* | [**startSiteCrawl**](docs/Api/SiteCrawlerApi.md#startsitecrawl) | **POST** /site_crawls | Start a Site Crawler run
 *SourcesCitationIntelligenceApi* | [**addUrlListEntries**](docs/Api/SourcesCitationIntelligenceApi.md#addurllistentries) | **POST** /url_lists/{id}/entries | Add entries to a URL list
@@ -302,6 +306,20 @@ Class | Method | HTTP request | Description
 - [AdsTotals](docs/Model/AdsTotals.md)
 - [AgentBot](docs/Model/AgentBot.md)
 - [AgentBotsResponse](docs/Model/AgentBotsResponse.md)
+- [AgentTrafficDiagnosticsResponse](docs/Model/AgentTrafficDiagnosticsResponse.md)
+- [AgentTrafficDiagnosticsResponseCacheStatusesInner](docs/Model/AgentTrafficDiagnosticsResponseCacheStatusesInner.md)
+- [AgentTrafficDiagnosticsResponseContentTypesInner](docs/Model/AgentTrafficDiagnosticsResponseContentTypesInner.md)
+- [AgentTrafficDiagnosticsResponseHttpMethodsInner](docs/Model/AgentTrafficDiagnosticsResponseHttpMethodsInner.md)
+- [AgentTrafficDiagnosticsResponseStatusCodesInner](docs/Model/AgentTrafficDiagnosticsResponseStatusCodesInner.md)
+- [AgentTrafficDiagnosticsResponseTopSlowUrlsInner](docs/Model/AgentTrafficDiagnosticsResponseTopSlowUrlsInner.md)
+- [AgentTrafficDiagnosticsResponseTtfbDistributionInner](docs/Model/AgentTrafficDiagnosticsResponseTtfbDistributionInner.md)
+- [AgentTrafficDiagnosticsResponseVerificationMethodsInner](docs/Model/AgentTrafficDiagnosticsResponseVerificationMethodsInner.md)
+- [AgentTrafficDiagnosticsResponseWasteScorecard](docs/Model/AgentTrafficDiagnosticsResponseWasteScorecard.md)
+- [AgentTrafficExportCreateRequest](docs/Model/AgentTrafficExportCreateRequest.md)
+- [AgentTrafficExportResponse](docs/Model/AgentTrafficExportResponse.md)
+- [AgentTrafficReferralOperator](docs/Model/AgentTrafficReferralOperator.md)
+- [AgentTrafficReferralsResponse](docs/Model/AgentTrafficReferralsResponse.md)
+- [AgentTrafficReferralsResponseTotals](docs/Model/AgentTrafficReferralsResponseTotals.md)
 - [AgentTrafficResponse](docs/Model/AgentTrafficResponse.md)
 - [AgentTrafficSegmentSummary](docs/Model/AgentTrafficSegmentSummary.md)
 - [AgentTrafficSegmentsDimension](docs/Model/AgentTrafficSegmentsDimension.md)
@@ -707,6 +725,7 @@ Class | Method | HTTP request | Description
 - [RevokeApiKey200Response](docs/Model/RevokeApiKey200Response.md)
 - [RevokeTeamInvitation200Response](docs/Model/RevokeTeamInvitation200Response.md)
 - [RunSiteCrawlExtractions200Response](docs/Model/RunSiteCrawlExtractions200Response.md)
+- [RunSiteCrawlExtractionsRequest](docs/Model/RunSiteCrawlExtractionsRequest.md)
 - [SampleWebhookPayloads200Response](docs/Model/SampleWebhookPayloads200Response.md)
 - [SampleWebhookPayloads200ResponseDataInner](docs/Model/SampleWebhookPayloads200ResponseDataInner.md)
 - [SearchConsoleAiComparisonPageRow](docs/Model/SearchConsoleAiComparisonPageRow.md)
@@ -891,6 +910,6 @@ info@llmpulse.ai
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.126.0`
+- API version: `1.128.0`
     - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

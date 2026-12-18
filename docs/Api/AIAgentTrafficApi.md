@@ -6,9 +6,13 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**createAgentTrafficExport()**](AIAgentTrafficApi.md#createAgentTrafficExport) | **POST** /agent_traffic/exports | Create an Agent Analytics bulk export (Scale plan or above) |
 | [**createUrlSegmentation()**](AIAgentTrafficApi.md#createUrlSegmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above) |
 | [**deleteUrlSegmentation()**](AIAgentTrafficApi.md#deleteUrlSegmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above) |
 | [**getAgentTraffic()**](AIAgentTrafficApi.md#getAgentTraffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above) |
+| [**getAgentTrafficDiagnostics()**](AIAgentTrafficApi.md#getAgentTrafficDiagnostics) | **GET** /agent_traffic/diagnostics | Agent crawl diagnostics &amp; waste audit (Scale plan or above) |
+| [**getAgentTrafficExport()**](AIAgentTrafficApi.md#getAgentTrafficExport) | **GET** /agent_traffic/exports/{export_id} | Get an Agent Analytics export status &amp; download URL (Scale plan or above) |
+| [**getAgentTrafficReferrals()**](AIAgentTrafficApi.md#getAgentTrafficReferrals) | **GET** /agent_traffic/referrals | Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above) |
 | [**getAgentTrafficSegments()**](AIAgentTrafficApi.md#getAgentTrafficSegments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above) |
 | [**getAiTraffic()**](AIAgentTrafficApi.md#getAiTraffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above) |
 | [**getWebAnalyticsSchema()**](AIAgentTrafficApi.md#getWebAnalyticsSchema) | **GET** /web_analytics/schema | Web analytics query format (Growth+) |
@@ -19,6 +23,66 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 | [**queryWebAnalytics()**](AIAgentTrafficApi.md#queryWebAnalytics) | **POST** /web_analytics/query | Live web analytics query (Growth+) |
 | [**updateUrlSegmentation()**](AIAgentTrafficApi.md#updateUrlSegmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above) |
 
+
+## `createAgentTrafficExport()`
+
+```php
+createAgentTrafficExport($agent_traffic_export_create_request): \LLMPulse\Model\AgentTrafficExportResponse
+```
+
+Create an Agent Analytics bulk export (Scale plan or above)
+
+Creates an Agent Analytics bulk export in EU R2 storage (csv.gz, csv, or Enterprise-only parquet) across 6 datasets (per_url, bots_summary, segments_breakdown, crawl_x_logs, diagnostics_waste, referrals_ratio). Self-Serve accounts export up to 14 days and Googlebot + OAI-SearchBot in csv.gz/csv; Enterprise unlocks all 47 bots, 180 days, parquet, and crawl_x_logs. Requires a read_write API key and the Scale plan or above.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = LLMPulse\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LLMPulse\Api\AIAgentTrafficApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$agent_traffic_export_create_request = new \LLMPulse\Model\AgentTrafficExportCreateRequest(); // \LLMPulse\Model\AgentTrafficExportCreateRequest
+
+try {
+    $result = $apiInstance->createAgentTrafficExport($agent_traffic_export_create_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIAgentTrafficApi->createAgentTrafficExport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **agent_traffic_export_create_request** | [**\LLMPulse\Model\AgentTrafficExportCreateRequest**](../Model/AgentTrafficExportCreateRequest.md)|  | |
+
+### Return type
+
+[**\LLMPulse\Model\AgentTrafficExportResponse**](../Model/AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `createUrlSegmentation()`
 
@@ -216,6 +280,220 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getAgentTrafficDiagnostics()`
+
+```php
+getAgentTrafficDiagnostics($project_id, $range, $from, $to, $bot, $bot_category, $host, $dimension, $segment, $verified_only, $granularity): \LLMPulse\Model\AgentTrafficDiagnosticsResponse
+```
+
+Agent crawl diagnostics & waste audit (Scale plan or above)
+
+Crawl health diagnostics for AI bots and search crawlers: waste scorecard (2xx/3xx/4xx/5xx), exact HTTP status codes, bot verification breakdown (RFC 9421, IP CIDR, edge, unverified), TTFB latency histogram, content-type buckets, cache statuses, HTTP methods, and slowest URLs. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = LLMPulse\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LLMPulse\Api\AIAgentTrafficApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$project_id = 56; // int | Project ID
+$range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
+$bot = 'bot_example'; // string | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot).
+$bot_category = 'bot_category_example'; // string | Filter by bot intent category.
+$host = 'host_example'; // string | Filter by exact host.
+$dimension = 'dimension_example'; // string | Optional Shared URL segmentation dimension slug.
+$segment = 'segment_example'; // string | Optional segment slug filter within the dimension.
+$verified_only = false; // bool | Only include requests verified as authentic crawlers.
+$granularity = 'granularity_example'; // string
+
+try {
+    $result = $apiInstance->getAgentTrafficDiagnostics($project_id, $range, $from, $to, $bot, $bot_category, $host, $dimension, $segment, $verified_only, $granularity);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIAgentTrafficApi->getAgentTrafficDiagnostics: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **project_id** | **int**| Project ID | |
+| **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
+| **from** | **\DateTime**|  | [optional] |
+| **to** | **\DateTime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] |
+| **bot** | **string**| Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot). | [optional] |
+| **bot_category** | **string**| Filter by bot intent category. | [optional] |
+| **host** | **string**| Filter by exact host. | [optional] |
+| **dimension** | **string**| Optional Shared URL segmentation dimension slug. | [optional] |
+| **segment** | **string**| Optional segment slug filter within the dimension. | [optional] |
+| **verified_only** | **bool**| Only include requests verified as authentic crawlers. | [optional] [default to false] |
+| **granularity** | **string**|  | [optional] |
+
+### Return type
+
+[**\LLMPulse\Model\AgentTrafficDiagnosticsResponse**](../Model/AgentTrafficDiagnosticsResponse.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAgentTrafficExport()`
+
+```php
+getAgentTrafficExport($project_id, $export_id): \LLMPulse\Model\AgentTrafficExportResponse
+```
+
+Get an Agent Analytics export status & download URL (Scale plan or above)
+
+Returns the status, row count, file size, expiry, and a fresh presigned download URL for a completed Agent Analytics export. Requires the Scale plan or above.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = LLMPulse\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LLMPulse\Api\AIAgentTrafficApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$project_id = 56; // int | Project ID
+$export_id = 'export_id_example'; // string | Export public_id (e.g. aae_...).
+
+try {
+    $result = $apiInstance->getAgentTrafficExport($project_id, $export_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIAgentTrafficApi->getAgentTrafficExport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **project_id** | **int**| Project ID | |
+| **export_id** | **string**| Export public_id (e.g. aae_...). | |
+
+### Return type
+
+[**\LLMPulse\Model\AgentTrafficExportResponse**](../Model/AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAgentTrafficReferrals()`
+
+```php
+getAgentTrafficReferrals($project_id, $range, $from, $to, $dimension, $segment, $output): \LLMPulse\Model\AgentTrafficReferralsResponse
+```
+
+Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
+
+Compares AI bot crawl volume against human referral visits by operator (OpenAI, Anthropic, Perplexity, Google, Bing), combining server-log human referrers and connected GA4 AI referral sessions. Supports output=flat and output=csv. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = LLMPulse\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LLMPulse\Api\AIAgentTrafficApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$project_id = 56; // int | Project ID
+$range = 56; // int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to.
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier.
+$dimension = 'dimension_example'; // string | Optional Shared URL segmentation dimension slug.
+$segment = 'segment_example'; // string | Optional segment slug filter within the dimension.
+$output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
+
+try {
+    $result = $apiInstance->getAgentTrafficReferrals($project_id, $range, $from, $to, $dimension, $segment, $output);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIAgentTrafficApi->getAgentTrafficReferrals: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **project_id** | **int**| Project ID | |
+| **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] |
+| **from** | **\DateTime**|  | [optional] |
+| **to** | **\DateTime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] |
+| **dimension** | **string**| Optional Shared URL segmentation dimension slug. | [optional] |
+| **segment** | **string**| Optional segment slug filter within the dimension. | [optional] |
+| **output** | **string**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
+
+### Return type
+
+[**\LLMPulse\Model\AgentTrafficReferralsResponse**](../Model/AgentTrafficReferralsResponse.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getAgentTrafficSegments()`
 
 ```php
@@ -254,8 +532,8 @@ $host = 'host_example'; // string | Filter by exact host.
 $path = 'path_example'; // string | Filter by URL path (substring match by default; exact match when path_match=exact).
 $path_match = 'contains'; // string | How to match the path filter.
 $status = 'status_example'; // string | Filter to URLs with hits in a specific HTTP status class.
-$verified_only = false; // bool | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback).
-$active_pages_only = false; // bool | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback).
+$verified_only = false; // bool | Restrict to requests verified as authentic crawlers.
+$active_pages_only = false; // bool | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic).
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
 
 try {
@@ -281,8 +559,8 @@ try {
 | **path** | **string**| Filter by URL path (substring match by default; exact match when path_match&#x3D;exact). | [optional] |
 | **path_match** | **string**| How to match the path filter. | [optional] [default to &#39;contains&#39;] |
 | **status** | **string**| Filter to URLs with hits in a specific HTTP status class. | [optional] |
-| **verified_only** | **bool**| Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [optional] [default to false] |
-| **active_pages_only** | **bool**| Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [optional] [default to false] |
+| **verified_only** | **bool**| Restrict to requests verified as authentic crawlers. | [optional] [default to false] |
+| **active_pages_only** | **bool**| Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). | [optional] [default to false] |
 | **output** | **string**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
 
 ### Return type
@@ -534,8 +812,8 @@ $path_match = 'contains'; // string | How to match the path filter.
 $status = 'status_example'; // string | Filter to URLs with hits in a specific HTTP status class.
 $dimension = 'dimension_example'; // string | Shared URL segmentation dimension slug (defaults to the project's primary shared dimension; pass none to disable).
 $segment = 'segment_example'; // string | Filter to a single segment slug within the active dimension (including __other__).
-$verified_only = false; // bool | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback).
-$active_pages_only = false; // bool | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback).
+$verified_only = false; // bool | Restrict to requests verified as authentic crawlers.
+$active_pages_only = false; // bool | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic).
 $sort = 'sort_example'; // string | Sort field (default requests for aggregated, day for by_day; day is valid only when view=by_day).
 $sort_dir = 'desc'; // string | Sort direction.
 $page = 1; // int
@@ -567,8 +845,8 @@ try {
 | **status** | **string**| Filter to URLs with hits in a specific HTTP status class. | [optional] |
 | **dimension** | **string**| Shared URL segmentation dimension slug (defaults to the project&#39;s primary shared dimension; pass none to disable). | [optional] |
 | **segment** | **string**| Filter to a single segment slug within the active dimension (including __other__). | [optional] |
-| **verified_only** | **bool**| Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [optional] [default to false] |
-| **active_pages_only** | **bool**| Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [optional] [default to false] |
+| **verified_only** | **bool**| Restrict to requests verified as authentic crawlers. | [optional] [default to false] |
+| **active_pages_only** | **bool**| Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). | [optional] [default to false] |
 | **sort** | **string**| Sort field (default requests for aggregated, day for by_day; day is valid only when view&#x3D;by_day). | [optional] |
 | **sort_dir** | **string**| Sort direction. | [optional] [default to &#39;desc&#39;] |
 | **page** | **int**|  | [optional] [default to 1] |

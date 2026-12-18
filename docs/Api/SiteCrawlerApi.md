@@ -23,7 +23,7 @@ All URIs are relative to https://api.llmpulse.ai/api/v1, except if the operation
 | [**inspectSiteCrawlUrl()**](SiteCrawlerApi.md#inspectSiteCrawlUrl) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier) |
 | [**listSiteCrawlExtractions()**](SiteCrawlerApi.md#listSiteCrawlExtractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions |
 | [**listSiteCrawls()**](SiteCrawlerApi.md#listSiteCrawls) | **GET** /site_crawls | List Site Crawler runs |
-| [**querySiteCrawlUrls()**](SiteCrawlerApi.md#querySiteCrawlUrls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB |
+| [**querySiteCrawlUrls()**](SiteCrawlerApi.md#querySiteCrawlUrls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs |
 | [**runSiteCrawlExtractions()**](SiteCrawlerApi.md#runSiteCrawlExtractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive |
 | [**startSiteCrawl()**](SiteCrawlerApi.md#startSiteCrawl) | **POST** /site_crawls | Start a Site Crawler run |
 
@@ -164,7 +164,7 @@ createSiteCrawlExport($id, $create_site_crawl_export_request): \LLMPulse\Model\C
 
 Create a Site Crawler bulk export
 
-Creates an async (or inline for small files) DuckDB export uploaded to EU R2.
+Creates an async (or inline for small files) bulk export in Parquet or gzipped CSV format.
 
 ### Example
 
@@ -348,7 +348,7 @@ getSiteCrawl($id, $project_id, $include_overview, $logs_days): \LLMPulse\Model\G
 
 Get a Site Crawler run summary
 
-Returns the complete summary for one crawl run (or `latest`), including category Health Scores, robots.txt diff and optional DuckDB overview distributions.
+Returns the complete summary for one crawl run (or `latest`), including category Health Scores, robots.txt diff and optional overview distributions.
 
 ### Example
 
@@ -414,7 +414,7 @@ getSiteCrawlExport($id, $export_id, $project_id): \LLMPulse\Model\CreateSiteCraw
 
 Get Site Crawler export status & download URL
 
-Returns the current status, row count, file size and a fresh presigned EU R2 download URL for an export.
+Returns the current status, row count, file size and a fresh download URL for an export.
 
 ### Example
 
@@ -478,7 +478,7 @@ getSiteCrawlInlinks($id, $project_id, $url_id, $path, $limit, $offset, $output):
 
 List internal body inlinks for a URL
 
-Lists internal body inlinks to a target URL from `inlinks.parquet`. Supports `output=flat` and `output=csv`.
+Lists internal body inlinks pointing to a target URL. Supports `output=flat` and `output=csv`.
 
 ### Example
 
@@ -626,7 +626,7 @@ getSiteCrawlLiveTelemetry($id, $project_id): \LLMPulse\Model\GetSiteCrawlLiveTel
 
 Get live Site Crawler telemetry
 
-Returns a real-time telemetry snapshot from the Rust crawler / Redis with zero Postgres write overhead.
+Returns a real-time telemetry snapshot for an active or recently finished crawl run.
 
 ### Example
 
@@ -688,7 +688,7 @@ getSiteCrawlLogsJoin($id, $project_id, $logs_days, $sample_limit): \LLMPulse\Mod
 
 Get Crawl x Logs cross-join report
 
-Cross-joins the crawl's `pages.parquet` with Agent Analytics server logs on `url_hash` inside DuckDB.
+Cross-joins crawled pages with Agent Analytics server logs to measure bot coverage, crawl waste and orphan URLs.
 
 ### Example
 
@@ -749,12 +749,12 @@ try {
 ## `getSiteCrawlPageContent()`
 
 ```php
-getSiteCrawlPageContent($id, $project_id, $url_id, $path, $content_format, $max_chars, $compare_run_id): \LLMPulse\Model\GetSiteCrawlPageContent200Response
+getSiteCrawlPageContent($id, $project_id, $url_id, $path, $content_format, $source, $diff_mode, $max_chars, $compare_run_id): \LLMPulse\Model\GetSiteCrawlPageContent200Response
 ```
 
 Fetch archived page Markdown or HTML (+ optional diff)
 
-Reads a single crawled page from the 30-day zstd-compressed EU R2 HTML archive via HTTP Range request, returning clean Markdown (`content_format=markdown`) or HTML, plus an optional unified diff against `compare_run_id`.
+Reads a single crawled page from the 30-day HTML archive (`source=raw` or `source=rendered`), returning clean Markdown (`content_format=markdown`) or HTML, plus an optional unified diff against `compare_run_id` (`diff_mode=previous_run`) or between raw HTTP and JavaScript-rendered HTML (`diff_mode=raw_vs_rendered`).
 
 ### Example
 
@@ -778,11 +778,13 @@ $project_id = 56; // int | Project ID
 $url_id = 'url_id_example'; // string
 $path = 'path_example'; // string
 $content_format = 'markdown'; // string
+$source = 'raw'; // string
+$diff_mode = 'diff_mode_example'; // string
 $max_chars = 12000; // int
 $compare_run_id = 'compare_run_id_example'; // string
 
 try {
-    $result = $apiInstance->getSiteCrawlPageContent($id, $project_id, $url_id, $path, $content_format, $max_chars, $compare_run_id);
+    $result = $apiInstance->getSiteCrawlPageContent($id, $project_id, $url_id, $path, $content_format, $source, $diff_mode, $max_chars, $compare_run_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SiteCrawlerApi->getSiteCrawlPageContent: ', $e->getMessage(), PHP_EOL;
@@ -798,6 +800,8 @@ try {
 | **url_id** | **string**|  | [optional] |
 | **path** | **string**|  | [optional] |
 | **content_format** | **string**|  | [optional] [default to &#39;markdown&#39;] |
+| **source** | **string**|  | [optional] [default to &#39;raw&#39;] |
+| **diff_mode** | **string**|  | [optional] |
 | **max_chars** | **int**|  | [optional] [default to 12000] |
 | **compare_run_id** | **string**|  | [optional] |
 
@@ -826,7 +830,7 @@ getSiteCrawlSegments($id, $project_id, $dimension_id, $logs_days, $output): \LLM
 
 Get Site Crawler metrics by URL Segment
 
-Evaluates a project's Shared URL Segmentation dimension against the crawl run in DuckDB. Supports `output=flat` and `output=csv`.
+Evaluates a project's Shared URL Segmentation dimension against the crawl run. Supports `output=flat` and `output=csv`.
 
 ### Example
 
@@ -1162,9 +1166,9 @@ try {
 querySiteCrawlUrls($id, $query_site_crawl_urls_request, $output): \LLMPulse\Model\QuerySiteCrawlUrls200Response
 ```
 
-Query crawled URLs in DuckDB
+Query crawled URLs
 
-Read-only POST endpoint that queries crawled URLs in DuckDB using structured AND/OR filters, presets, or natural-language queries. Supports `output=flat` and `output=csv`.
+Read-only POST endpoint that queries crawled URLs using structured AND/OR filters, presets, or natural-language queries. Supports `output=flat` and `output=csv`.
 
 ### Example
 
@@ -1223,12 +1227,12 @@ try {
 ## `runSiteCrawlExtractions()`
 
 ```php
-runSiteCrawlExtractions($id, $send_custom_report_request): \LLMPulse\Model\RunSiteCrawlExtractions200Response
+runSiteCrawlExtractions($id, $run_site_crawl_extractions_request): \LLMPulse\Model\RunSiteCrawlExtractions200Response
 ```
 
 Re-run custom extractions on 30-day HTML archive
 
-Scans archived HTML bundles in EU R2 for the crawl run and regenerates `custom_extracts.parquet`.
+Scans archived raw or JavaScript-rendered HTML snapshots (`source=raw|rendered`) for the crawl run and regenerates custom extraction results.
 
 ### Example
 
@@ -1248,10 +1252,10 @@ $apiInstance = new LLMPulse\Api\SiteCrawlerApi(
     $config
 );
 $id = 'id_example'; // string
-$send_custom_report_request = new \LLMPulse\Model\SendCustomReportRequest(); // \LLMPulse\Model\SendCustomReportRequest
+$run_site_crawl_extractions_request = new \LLMPulse\Model\RunSiteCrawlExtractionsRequest(); // \LLMPulse\Model\RunSiteCrawlExtractionsRequest
 
 try {
-    $result = $apiInstance->runSiteCrawlExtractions($id, $send_custom_report_request);
+    $result = $apiInstance->runSiteCrawlExtractions($id, $run_site_crawl_extractions_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SiteCrawlerApi->runSiteCrawlExtractions: ', $e->getMessage(), PHP_EOL;
@@ -1263,7 +1267,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**|  | |
-| **send_custom_report_request** | [**\LLMPulse\Model\SendCustomReportRequest**](../Model/SendCustomReportRequest.md)|  | |
+| **run_site_crawl_extractions_request** | [**\LLMPulse\Model\RunSiteCrawlExtractionsRequest**](../Model/RunSiteCrawlExtractionsRequest.md)|  | |
 
 ### Return type
 
@@ -1290,7 +1294,7 @@ startSiteCrawl($start_site_crawl_request): \LLMPulse\Model\StartSiteCrawl200Resp
 
 Start a Site Crawler run
 
-Starts a new Site Crawler run for the project in `standard`, `list`, or `sitemap_only` mode. Pass `dry_run: true` to validate monthly crawl envelope usage and RPS caps without starting a crawl.
+Starts a new Site Crawler run for the project in `standard`, `list`, or `sitemap_only` mode with optional JavaScript rendering (`render_mode`: `off`, `smart`, or `full`). Pass `dry_run: true` to validate monthly crawl envelope usage and RPS caps without starting a crawl.
 
 ### Example
 

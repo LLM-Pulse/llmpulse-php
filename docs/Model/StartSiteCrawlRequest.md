@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **project_id** | **int** |  |
 **start_url** | **string** |  | [optional]
 **mode** | **string** |  | [optional]
+**render_mode** | **string** |  | [optional]
+**max_rendered_urls** | **int** |  | [optional]
 **max_urls** | **int** |  | [optional]
 **max_depth** | **int** |  | [optional]
 **max_rps** | **float** |  | [optional]

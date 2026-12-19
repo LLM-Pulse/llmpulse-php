@@ -399,6 +399,7 @@ docs/Model/ProjectDetails.md
 docs/Model/ProjectDetailsAllOfAgentTraffic.md
 docs/Model/ProjectDetailsAllOfAiTraffic.md
 docs/Model/ProjectDetailsAllOfBingWebmaster.md
+docs/Model/ProjectDetailsAllOfBingWebmasterSites.md
 docs/Model/ProjectDetailsAllOfDataCoverage.md
 docs/Model/ProjectDetailsAllOfPitchRun.md
 docs/Model/ProjectDetailsAllOfSearchConsole.md
@@ -481,6 +482,10 @@ docs/Model/SearchConsoleAiMetrics.md
 docs/Model/SearchConsoleAiShare.md
 docs/Model/SearchConsoleAiVisibilityGapsResponse.md
 docs/Model/SearchConsoleAiVisibilityGapsResponseDataInner.md
+docs/Model/SearchConsoleBingComparisonResponse.md
+docs/Model/SearchConsoleBingComparisonResponseCounts.md
+docs/Model/SearchConsoleBingComparisonResponseDataInner.md
+docs/Model/SearchConsoleBingComparisonResponseLeads.md
 docs/Model/SearchConsoleBrandSplitResponse.md
 docs/Model/SearchConsoleBrandSplitResponseUnclassified.md
 docs/Model/SearchConsoleCannibalizationResponse.md
@@ -1027,6 +1032,7 @@ lib/Model/ProjectDetails.php
 lib/Model/ProjectDetailsAllOfAgentTraffic.php
 lib/Model/ProjectDetailsAllOfAiTraffic.php
 lib/Model/ProjectDetailsAllOfBingWebmaster.php
+lib/Model/ProjectDetailsAllOfBingWebmasterSites.php
 lib/Model/ProjectDetailsAllOfDataCoverage.php
 lib/Model/ProjectDetailsAllOfPitchRun.php
 lib/Model/ProjectDetailsAllOfSearchConsole.php
@@ -1109,6 +1115,10 @@ lib/Model/SearchConsoleAiMetrics.php
 lib/Model/SearchConsoleAiShare.php
 lib/Model/SearchConsoleAiVisibilityGapsResponse.php
 lib/Model/SearchConsoleAiVisibilityGapsResponseDataInner.php
+lib/Model/SearchConsoleBingComparisonResponse.php
+lib/Model/SearchConsoleBingComparisonResponseCounts.php
+lib/Model/SearchConsoleBingComparisonResponseDataInner.php
+lib/Model/SearchConsoleBingComparisonResponseLeads.php
 lib/Model/SearchConsoleBrandSplitResponse.php
 lib/Model/SearchConsoleBrandSplitResponseUnclassified.php
 lib/Model/SearchConsoleCannibalizationResponse.php

@@ -70,6 +70,13 @@ docs/Model/AgentTrafficUrlBotCount.md
 docs/Model/AgentTrafficUrlRow.md
 docs/Model/AgentTrafficUrlsFacets.md
 docs/Model/AgentTrafficUrlsResponse.md
+docs/Model/AiModelCitationRates.md
+docs/Model/AiModelCitationTotals.md
+docs/Model/AiModelCitationTotalsAllOfDistribution.md
+docs/Model/AiModelCitationsPerAnswerResponse.md
+docs/Model/AiModelCitationsPerAnswerResponseByModelInner.md
+docs/Model/AiModelCitationsPerAnswerResponseChartInner.md
+docs/Model/AiModelCitationsPerAnswerResponseFilters.md
 docs/Model/AiModelCitationsRow.md
 docs/Model/AiModelDeclineCounts.md
 docs/Model/AiModelDeclinedAnswersResponse.md
@@ -702,6 +709,13 @@ lib/Model/AgentTrafficUrlBotCount.php
 lib/Model/AgentTrafficUrlRow.php
 lib/Model/AgentTrafficUrlsFacets.php
 lib/Model/AgentTrafficUrlsResponse.php
+lib/Model/AiModelCitationRates.php
+lib/Model/AiModelCitationTotals.php
+lib/Model/AiModelCitationTotalsAllOfDistribution.php
+lib/Model/AiModelCitationsPerAnswerResponse.php
+lib/Model/AiModelCitationsPerAnswerResponseByModelInner.php
+lib/Model/AiModelCitationsPerAnswerResponseChartInner.php
+lib/Model/AiModelCitationsPerAnswerResponseFilters.php
 lib/Model/AiModelCitationsRow.php
 lib/Model/AiModelDeclineCounts.php
 lib/Model/AiModelDeclinedAnswersResponse.php

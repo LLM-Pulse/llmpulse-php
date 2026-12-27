@@ -21,7 +21,7 @@ createTechnicalGeoReports($create_technical_geo_reports_request): \LLMPulse\Mode
 
 Run technical GEO analysis
 
-Launches the full seven-report technical GEO analysis bundle for a URL + country. The bundle starts only when at least seven daily units remain. Each successfully created report uses one unit; a report that is not created uses none. Daily allocations vary by account. Each report runs in a background job. Requires a `read_write` scope API key.
+Launches the three-report technical GEO analysis bundle (content_readiness, discoverability and llms_txt) for a URL + country. For site-wide readiness, robots.txt, crawlability and schema checks, use the /agent_readiness endpoints instead. The bundle starts only when at least three daily units remain. Each successfully created report uses one unit; a report that is not created uses none. Daily allocations vary by account. Each report runs in a background job. Requires a `read_write` scope API key.
 
 ### Example
 

@@ -135,27 +135,38 @@ Class | Method | HTTP request | Description
 *FactCheckApi* | [**listFactCheckFindings**](docs/Api/FactCheckApi.md#listfactcheckfindings) | **GET** /fact_check/findings | List Fact Check findings (Scale plan or above)
 *FactCheckApi* | [**listFactCheckRuns**](docs/Api/FactCheckApi.md#listfactcheckruns) | **GET** /fact_check/runs | List Fact Check runs (Scale plan or above)
 *FactCheckApi* | [**listFactCheckSheets**](docs/Api/FactCheckApi.md#listfactchecksheets) | **GET** /fact_check/sheets | List Fact Check fact sheets (Scale plan or above)
+*GEOAuditsApi* | [**checkUrlReadiness**](docs/Api/GEOAuditsApi.md#checkurlreadiness) | **POST** /agent_readiness/check_url | Check a URL for Agent Readiness
 *GEOAuditsApi* | [**compareGeoAuditRuns**](docs/Api/GEOAuditsApi.md#comparegeoauditruns) | **GET** /geo_audits/{id}/comparison | Compare two GEO audit runs
 *GEOAuditsApi* | [**createGeoAudits**](docs/Api/GEOAuditsApi.md#creategeoaudits) | **POST** /geo_audits | Create GEO audits
 *GEOAuditsApi* | [**deleteGeoAudit**](docs/Api/GEOAuditsApi.md#deletegeoaudit) | **DELETE** /geo_audits/{id} | Delete (archive) a GEO audit
+*GEOAuditsApi* | [**getAgentReadiness**](docs/Api/GEOAuditsApi.md#getagentreadiness) | **GET** /agent_readiness | Get Agent Readiness snapshot
+*GEOAuditsApi* | [**getAgentSimulation**](docs/Api/GEOAuditsApi.md#getagentsimulation) | **GET** /agent_simulations/{id} | Get an Agent Simulation run and trace
 *GEOAuditsApi* | [**getGeoAudit**](docs/Api/GEOAuditsApi.md#getgeoaudit) | **GET** /geo_audits/{id} | Get a GEO audit
 *GEOAuditsApi* | [**getGeoAuditRun**](docs/Api/GEOAuditsApi.md#getgeoauditrun) | **GET** /geo_audits/{geo_audit_id}/runs/{sequence} | Get a GEO audit run
+*GEOAuditsApi* | [**listAgentReadinessPages**](docs/Api/GEOAuditsApi.md#listagentreadinesspages) | **GET** /agent_readiness/pages | List Agent Readiness page checks
+*GEOAuditsApi* | [**listAgentSimulations**](docs/Api/GEOAuditsApi.md#listagentsimulations) | **GET** /agent_simulations | List Agent Simulation runs
 *GEOAuditsApi* | [**listGeoAlerts**](docs/Api/GEOAuditsApi.md#listgeoalerts) | **GET** /geo_alerts | List GEO audit alerts
 *GEOAuditsApi* | [**listGeoAuditFindings**](docs/Api/GEOAuditsApi.md#listgeoauditfindings) | **GET** /geo_audits/{geo_audit_id}/runs/{sequence}/findings | List the findings of a GEO audit run
 *GEOAuditsApi* | [**listGeoAuditIssues**](docs/Api/GEOAuditsApi.md#listgeoauditissues) | **GET** /geo_audits/{geo_audit_id}/issues | List the issues of a GEO audit
 *GEOAuditsApi* | [**listGeoAuditRuns**](docs/Api/GEOAuditsApi.md#listgeoauditruns) | **GET** /geo_audits/{geo_audit_id}/runs | List the runs of a GEO audit
 *GEOAuditsApi* | [**listGeoAudits**](docs/Api/GEOAuditsApi.md#listgeoaudits) | **GET** /geo_audits | List GEO audits
+*GEOAuditsApi* | [**runAgentReadiness**](docs/Api/GEOAuditsApi.md#runagentreadiness) | **POST** /agent_readiness/scan | Run Agent Readiness scan
+*GEOAuditsApi* | [**runAgentSimulation**](docs/Api/GEOAuditsApi.md#runagentsimulation) | **POST** /agent_simulations | Launch an Agent Simulation run
 *GEOAuditsApi* | [**runGeoAudit**](docs/Api/GEOAuditsApi.md#rungeoaudit) | **POST** /geo_audits/{geo_audit_id}/runs | Run a GEO audit now
 *GEOAuditsApi* | [**updateGeoAudit**](docs/Api/GEOAuditsApi.md#updategeoaudit) | **PATCH** /geo_audits/{id} | Update a GEO audit
 *GEOAuditsApi* | [**updateGeoAuditIssue**](docs/Api/GEOAuditsApi.md#updategeoauditissue) | **PATCH** /geo_audits/{geo_audit_id}/issues/{id} | Accept or reopen a GEO audit issue
 *GEOWriterApi* | [**createIntelligenceTask**](docs/Api/GEOWriterApi.md#createintelligencetask) | **POST** /intelligence_tasks | Create a GEO Writer task
+*GEOWriterApi* | [**deleteIntelligenceTask**](docs/Api/GEOWriterApi.md#deleteintelligencetask) | **DELETE** /intelligence_tasks/{id} | Delete a GEO Writer task
 *GEOWriterApi* | [**getCmsContent**](docs/Api/GEOWriterApi.md#getcmscontent) | **GET** /cms/content/{id} | Get one post or page of the connected WordPress site
 *GEOWriterApi* | [**getIntelligenceTask**](docs/Api/GEOWriterApi.md#getintelligencetask) | **GET** /intelligence_tasks/{id} | Get a GEO Writer task
+*GEOWriterApi* | [**getIntelligenceTaskDocument**](docs/Api/GEOWriterApi.md#getintelligencetaskdocument) | **GET** /intelligence_tasks/{id}/document | Get the document of a GEO Writer task to edit it
 *GEOWriterApi* | [**listCmsContent**](docs/Api/GEOWriterApi.md#listcmscontent) | **GET** /cms/content | List the posts or pages of the connected WordPress site
 *GEOWriterApi* | [**listIntelligenceTasks**](docs/Api/GEOWriterApi.md#listintelligencetasks) | **GET** /intelligence_tasks | List GEO Writer tasks
+*GEOWriterApi* | [**regenerateIntelligenceTask**](docs/Api/GEOWriterApi.md#regenerateintelligencetask) | **POST** /intelligence_tasks/{id}/regenerate | Regenerate a GEO Writer task
 *GEOWriterApi* | [**revertIntelligenceTaskContent**](docs/Api/GEOWriterApi.md#revertintelligencetaskcontent) | **POST** /intelligence_tasks/{id}/revert | Revert GEO Writer task content
 *GEOWriterApi* | [**sendIntelligenceTaskToCms**](docs/Api/GEOWriterApi.md#sendintelligencetasktocms) | **POST** /intelligence_tasks/{id}/send_to_cms | Send a GEO Writer task to WordPress as a draft
-*GEOWriterApi* | [**updateIntelligenceTaskContent**](docs/Api/GEOWriterApi.md#updateintelligencetaskcontent) | **PATCH** /intelligence_tasks/{id} | Edit GEO Writer task content
+*GEOWriterApi* | [**updateIntelligenceTaskContent**](docs/Api/GEOWriterApi.md#updateintelligencetaskcontent) | **PATCH** /intelligence_tasks/{id} | Edit, rename, publish or archive a GEO Writer task
+*GEOWriterApi* | [**updateIntelligenceTaskDocument**](docs/Api/GEOWriterApi.md#updateintelligencetaskdocument) | **PATCH** /intelligence_tasks/{id}/document | Edit the document of a GEO Writer task
 *HealthApi* | [**ping**](docs/Api/HealthApi.md#ping) | **GET** /ping | Health check
 *LocationsApi* | [**createLocation**](docs/Api/LocationsApi.md#createlocation) | **POST** /locations | Create a location
 *LocationsApi* | [**deleteLocation**](docs/Api/LocationsApi.md#deletelocation) | **DELETE** /locations/{id} | Delete a location
@@ -308,6 +319,22 @@ Class | Method | HTTP request | Description
 - [AdsTotals](docs/Model/AdsTotals.md)
 - [AgentBot](docs/Model/AgentBot.md)
 - [AgentBotsResponse](docs/Model/AgentBotsResponse.md)
+- [AgentReadinessCheck](docs/Model/AgentReadinessCheck.md)
+- [AgentReadinessCheckUrlRequest](docs/Model/AgentReadinessCheckUrlRequest.md)
+- [AgentReadinessCheckUrlResponse](docs/Model/AgentReadinessCheckUrlResponse.md)
+- [AgentReadinessLevelSummary](docs/Model/AgentReadinessLevelSummary.md)
+- [AgentReadinessPageCheck](docs/Model/AgentReadinessPageCheck.md)
+- [AgentReadinessPageCheckList](docs/Model/AgentReadinessPageCheckList.md)
+- [AgentReadinessResponse](docs/Model/AgentReadinessResponse.md)
+- [AgentReadinessResponseSummary](docs/Model/AgentReadinessResponseSummary.md)
+- [AgentReadinessScanLaunchRequest](docs/Model/AgentReadinessScanLaunchRequest.md)
+- [AgentReadinessScanLaunchResponse](docs/Model/AgentReadinessScanLaunchResponse.md)
+- [AgentSimulationCreateRequest](docs/Model/AgentSimulationCreateRequest.md)
+- [AgentSimulationRun](docs/Model/AgentSimulationRun.md)
+- [AgentSimulationRunCreated](docs/Model/AgentSimulationRunCreated.md)
+- [AgentSimulationRunDetail](docs/Model/AgentSimulationRunDetail.md)
+- [AgentSimulationRunList](docs/Model/AgentSimulationRunList.md)
+- [AgentSimulationStep](docs/Model/AgentSimulationStep.md)
 - [AgentTrafficDiagnosticsResponse](docs/Model/AgentTrafficDiagnosticsResponse.md)
 - [AgentTrafficDiagnosticsResponseCacheStatusesInner](docs/Model/AgentTrafficDiagnosticsResponseCacheStatusesInner.md)
 - [AgentTrafficDiagnosticsResponseContentTypesInner](docs/Model/AgentTrafficDiagnosticsResponseContentTypesInner.md)
@@ -578,10 +605,25 @@ Class | Method | HTTP request | Description
 - [GetSiteCrawlSegments200Response](docs/Model/GetSiteCrawlSegments200Response.md)
 - [GetSiteCrawlStructure200Response](docs/Model/GetSiteCrawlStructure200Response.md)
 - [InspectSiteCrawlUrl200Response](docs/Model/InspectSiteCrawlUrl200Response.md)
+- [IntelligenceDocumentBlock](docs/Model/IntelligenceDocumentBlock.md)
+- [IntelligenceDocumentResponse](docs/Model/IntelligenceDocumentResponse.md)
+- [IntelligenceDocumentSource](docs/Model/IntelligenceDocumentSource.md)
+- [IntelligenceDocumentUpdateRequest](docs/Model/IntelligenceDocumentUpdateRequest.md)
+- [IntelligenceDocumentUpdateRequestChangesInner](docs/Model/IntelligenceDocumentUpdateRequestChangesInner.md)
+- [IntelligenceDocumentUpdateResponse](docs/Model/IntelligenceDocumentUpdateResponse.md)
+- [IntelligenceDocumentVersion](docs/Model/IntelligenceDocumentVersion.md)
+- [IntelligencePageCitations](docs/Model/IntelligencePageCitations.md)
+- [IntelligencePageCitationsBefore](docs/Model/IntelligencePageCitationsBefore.md)
+- [IntelligencePageCitationsByModelInner](docs/Model/IntelligencePageCitationsByModelInner.md)
+- [IntelligencePageCitationsOverTimeInner](docs/Model/IntelligencePageCitationsOverTimeInner.md)
 - [IntelligenceTask](docs/Model/IntelligenceTask.md)
 - [IntelligenceTaskCreateRequest](docs/Model/IntelligenceTaskCreateRequest.md)
+- [IntelligenceTaskDeleteResponse](docs/Model/IntelligenceTaskDeleteResponse.md)
+- [IntelligenceTaskDocument](docs/Model/IntelligenceTaskDocument.md)
 - [IntelligenceTaskProduct](docs/Model/IntelligenceTaskProduct.md)
 - [IntelligenceTaskProductImagesInner](docs/Model/IntelligenceTaskProductImagesInner.md)
+- [IntelligenceTaskReadResponse](docs/Model/IntelligenceTaskReadResponse.md)
+- [IntelligenceTaskRegenerateRequest](docs/Model/IntelligenceTaskRegenerateRequest.md)
 - [IntelligenceTaskSummary](docs/Model/IntelligenceTaskSummary.md)
 - [IntelligenceTaskUpdateRequest](docs/Model/IntelligenceTaskUpdateRequest.md)
 - [IntelligenceTaskUpdateResponse](docs/Model/IntelligenceTaskUpdateResponse.md)
@@ -924,6 +966,6 @@ info@llmpulse.ai
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `1.131.0`
+- API version: `1.133.0`
     - Generator version: `7.24.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

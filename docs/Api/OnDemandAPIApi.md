@@ -21,7 +21,7 @@ createOnDemandBatch($create_on_demand_batch_request, $idempotency_key): \LLMPuls
 
 Create an On-Demand batch
 
-Submits a batch of 1 to 1,000 prompt executions (`prompts × models × runs`) across any supported AI models without creating tracked project prompts. Atomically reserves monthly On-Demand credits, dispatches items asynchronously, refunds failed or unanswered items automatically, and notifies an optional `webhook_url` and any project `on_demand_batch.completed` webhook subscriptions upon completion. The `webhook_url` callback is a POST with the `{event, occurred_at, project_id, batch_id, data}` body and the `X-LLMPulse-Event`, `X-LLMPulse-Delivery` and `X-LLMPulse-Signature` headers; verify the signature with the `webhook_secret` returned by this call. A callback that does not answer 2xx is retried up to 5 times. Supply an `Idempotency-Key` header (or `idempotency_key` body field) to safely deduplicate retries; a replay returns `200 OK` with `replayed=true`. Requires a `read_write` account-wide API key, Scale plan or above, and an active On-Demand credit allowance.
+Submits a batch of 1 to 1,000 prompt executions (`prompts × models × runs`) across any supported AI models without creating tracked project prompts. Atomically reserves monthly On-Demand credits, dispatches items asynchronously, refunds failed or unanswered items automatically, and notifies an optional `webhook_url` and any project `on_demand_batch.completed` webhook subscriptions upon completion. The `webhook_url` callback is a POST with the `{event, occurred_at, project_id, batch_id, data}` body and the `X-LLMPulse-Event`, `X-LLMPulse-Delivery` and `X-LLMPulse-Signature` headers; verify the signature with the `webhook_secret` returned by this call. A callback that does not answer 2xx is tried again, up to 5 attempts in total over about 7 minutes. Supply an `Idempotency-Key` header (or `idempotency_key` body field) to safely deduplicate retries; a replay returns `200 OK` with `replayed=true`. Requires a `read_write` account-wide API key, the Scale plan or above with the On-Demand API switched on for the account by our team, and On-Demand credits. Besides a read-only key, a 403 answers an account without the On-Demand API (`ERR_PLAN_REQUIRED`), a project-scoped key (`ERR_KEY_PROJECT_SCOPED`), a team member without the On-Demand API permission (`ERR_INSUFFICIENT_PERMISSION`) and a white-label portal host (`ERR_INTEGRATION_UNAVAILABLE`). Past 60 write requests a minute per key, the call answers 429 (`ERR_RATE_LIMITED`) with `Retry-After`.
 
 ### Example
 
@@ -83,7 +83,7 @@ getOnDemandBatch($id): \LLMPulse\Model\GetOnDemandBatch200Response
 
 Get an On-Demand batch
 
-Returns the current status, item progress counts, credit accounting (reserved, charged, refunded), metadata, and timestamps of one On-Demand batch. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Returns the current status, item progress counts, credit accounting (reserved, charged, refunded), metadata, and timestamps of one On-Demand batch. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
@@ -143,7 +143,7 @@ getOnDemandBatchResults($id, $model, $status, $page, $per_page, $output): \LLMPu
 
 Get On-Demand batch results
 
-Returns paginated item-level results for one On-Demand batch, including raw AI answers, cited URLs, query fan-outs, shopping products, local businesses, ads, optional brand/competitor mention analysis, and per-item credit settlement state. Supports `output=flat` and `output=csv`. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Returns paginated item-level results for one On-Demand batch, including raw AI answers, cited URLs, query fan-outs, shopping products, local businesses, ads, optional brand/competitor mention analysis, and per-item credit settlement state. Supports `output=flat` and `output=csv`. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
@@ -213,7 +213,7 @@ getOnDemandCredits(): \LLMPulse\Model\GetOnDemandCredits200Response
 
 Get On-Demand credit balance and model catalog
 
-Returns the account's On-Demand API credit balance (enabled status, allowance, used, reserved, remaining, overage and soft-cap flag) together with the full catalog of supported AI models and their credit multipliers (1x core, 2x commerce, 4x premium). Credits come from two sources, and the totals add both. Credit-pack credits belong to the current billing period of the pack subscription (`pack_period_start` to `pack_period_end`, one month at a time for a yearly pack). A pack bought partway through a period gets the share of the period left. Credits agreed with sales (`monthly_allowance`) renew every calendar month (`month`, `resets_at`). New batches use pack credits first. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Returns the account's On-Demand API credit balance (enabled status, allowance, used, reserved, remaining, overage and soft-cap flag) together with the full catalog of supported AI models and their credit multipliers (1x core, 2x commerce, 4x premium). Credits come from two sources, and the totals add both. Credit-pack credits belong to the current billing period of the pack subscription (`pack_period_start` to `pack_period_end`, one month at a time for a yearly pack). A pack bought partway through a period gets the share of the period left. Credits agreed with sales (`monthly_allowance`) renew every calendar month (`month`, `resets_at`). New batches use pack credits first. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 
@@ -270,7 +270,7 @@ listOnDemandBatches($status, $project_id, $page, $per_page, $output): \LLMPulse\
 
 List On-Demand batches
 
-Lists the account's On-Demand API batches newest first, with status, progress counts, reserved/charged/refunded credits, and timestamps. Supports `output=flat` and `output=csv`. Requires the Scale plan or above and an account-wide API key; not available on white-label portals.
+Lists the account's On-Demand API batches newest first, with status, progress counts, reserved/charged/refunded credits, and timestamps. Supports `output=flat` and `output=csv`. Requires the Scale plan or above with the On-Demand API switched on for the account by our team, and an account-wide API key; an account with past batches keeps read access. Not available on white-label portals.
 
 ### Example
 

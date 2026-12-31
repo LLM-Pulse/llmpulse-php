@@ -32,7 +32,7 @@ createAgentTrafficExport($agent_traffic_export_create_request): \LLMPulse\Model\
 
 Create an Agent Analytics bulk export (Scale plan or above)
 
-Creates an Agent Analytics bulk export in EU R2 storage (csv.gz, csv, or Enterprise-only parquet) across 6 datasets (per_url, bots_summary, segments_breakdown, crawl_x_logs, diagnostics_waste, referrals_ratio). Self-Serve accounts export up to 14 days and Googlebot + OAI-SearchBot in csv.gz/csv; Enterprise unlocks all 47 bots, 180 days, parquet, and crawl_x_logs. Requires a read_write API key and the Scale plan or above.
+Creates an Agent Analytics bulk export in EU R2 storage (csv.gz, csv, or Enterprise-only parquet) across 6 datasets (per_url, bots_summary, segments_breakdown, crawl_x_logs, diagnostics_waste, referrals_ratio). Scale exports up to 14 days and Googlebot + OAI-SearchBot in csv.gz/csv; Scale+ through Partner++ export up to 30 days plus ChatGPT-User, PerplexityBot and Claude-SearchBot; Enterprise unlocks all 47 bots, 180 days, parquet, and crawl_x_logs. Requires a read_write API key and the Scale plan or above.
 
 ### Example
 
@@ -92,7 +92,7 @@ createUrlSegmentation($url_segmentation_create_request): \LLMPulse\Model\UrlSegm
 
 Create a Shared URL Segmentation (Scale plan or above)
 
-Creates a Shared URL Segmentation dimension for a project from either structured rules or Segment Language DSL (dsl_source). Self-Serve plans (Scale through Partner++) support 1 dimension with up to 20 rules; Enterprise supports up to 10 dimensions with 50 rules each. Exceeding the dimension cap returns 422 ERR_LIMIT_REACHED. Requires a read_write API key, the Scale plan or above, and Project Settings update permission for team members.
+Creates a Shared URL Segmentation dimension for a project from either structured rules or Segment Language DSL (dsl_source). Scale supports 1 dimension with up to 20 rules; Scale+ through Partner++ support up to 3 dimensions with 30 rules each; Enterprise supports up to 10 dimensions with 50 rules each. Exceeding the dimension cap returns 422 ERR_LIMIT_REACHED. Requires a read_write API key, the Scale plan or above, and Project Settings update permission for team members.
 
 ### Example
 
@@ -214,7 +214,7 @@ getAgentTraffic($project_id, $range, $from, $to, $bot, $company, $group_by, $gra
 
 AI bot crawler traffic (Scale plan or above)
 
-Aggregated AI bot and search crawler traffic hitting the project's origin server (Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended, etc.). Sourced from Cloudflare, Bunny CDN, log drains, S3/CloudFront, EU R2 Dropzone, or log uploads. Requires the Scale plan or above; lower tiers receive ERR_PLAN_REQUIRED. Self-Serve plans (Scale through Partner++) return Googlebot and OAI-SearchBot over the last 14 days, while Enterprise unlocks all 47 bots and up to 180 days. A range below 1, or a window whose from is later than its to, returns ERR_INVALID_PARAM.
+Aggregated AI bot and search crawler traffic hitting the project's origin server (Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended, etc.). Sourced from Cloudflare, Bunny CDN, log drains, S3/CloudFront, EU R2 Dropzone, or log uploads. Requires the Scale plan or above; lower tiers receive ERR_PLAN_REQUIRED. Scale returns Googlebot and OAI-SearchBot over the last 14 days; Scale+ through Partner++ unlock 30 days plus ChatGPT-User, PerplexityBot and Claude-SearchBot; Enterprise unlocks all 47 bots and up to 180 days. A range below 1, or a window whose from is later than its to, returns ERR_INVALID_PARAM.
 
 ### Example
 
@@ -780,7 +780,7 @@ listAgentTrafficUrls($project_id, $range, $from, $to, $view, $bot, $company, $ho
 
 Per-URL AI bot & crawler traffic (Scale plan or above)
 
-Paginated per-URL AI bot and search crawler traffic hitting the project's origin server. Returns requests, HTTP status breakdown (2xx/3xx/4xx/5xx and errors), bytes, average TTFB, verified request count, active-page flag, per-bot counts, and matched URL segment. Filter by bot, company, host, path, HTTP status class, URL segmentation dimension/segment, verified crawlers, or active pages; view aggregated (per host+path) or by_day (per day+host+path). Supports output=flat and output=csv. Requires the Scale plan or above (Self-Serve: Googlebot and OAI-SearchBot over the last 14 days; Enterprise: all 47 bots over up to 180 days). Projects with no connected or imported agent traffic source receive ERR_AGENT_TRAFFIC_NOT_CONNECTED (404).
+Paginated per-URL AI bot and search crawler traffic hitting the project's origin server. Returns requests, HTTP status breakdown (2xx/3xx/4xx/5xx and errors), bytes, average TTFB, verified request count, active-page flag, per-bot counts, and matched URL segment. Filter by bot, company, host, path, HTTP status class, URL segmentation dimension/segment, verified crawlers, or active pages; view aggregated (per host+path) or by_day (per day+host+path). Supports output=flat and output=csv. Requires the Scale plan or above (Scale: Googlebot and OAI-SearchBot over the last 14 days; Scale+ through Partner++: 30 days plus ChatGPT-User, PerplexityBot and Claude-SearchBot; Enterprise: all 47 bots over up to 180 days). Projects with no connected or imported agent traffic source receive ERR_AGENT_TRAFFIC_NOT_CONNECTED (404).
 
 ### Example
 

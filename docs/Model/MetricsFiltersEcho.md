@@ -21,5 +21,7 @@ Name | Type | Description | Notes
 **query** | **string** | Only present when a query filter was given | [optional]
 **source_type** | **string** | Only present when a source_type filter was given | [optional]
 **inline_only** | **bool** | Only present when inline_only&#x3D;true was given | [optional]
+**site_kind** | **string** | Only present when a site_kind filter was given | [optional]
+**owner_type** | **string** | Only present when an owner_type filter was given | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

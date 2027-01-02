@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **normalized_url** | **string** |  |
 **domain** | **string** |  |
 **host** | **string** |  |
+**page_kind** | **string** | Cited page kind; null until classified | [optional]
+**authorship** | **string** | Cited page authorship; null until classified | [optional]
+**site_kind** | **string** | Domain site kind; null until classified | [optional]
+**owner_type** | **string** | Domain owner type; null until classified | [optional]
 **stats** | [**\LLMPulse\Model\CitedUrlDetailsResponseStats**](CitedUrlDetailsResponseStats.md) |  |
 **urls** | **string[]** | Up to 20 spellings of the URL as cited, alphabetically |
 **page_details** | [**\LLMPulse\Model\CitationPageDetails**](CitationPageDetails.md) |  |

@@ -469,7 +469,7 @@ try {
 ## `getTopSources()`
 
 ```php
-getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $source_type, $inline_only, $page, $per_page, $output, $collection_ids, $domains): \LLMPulse\Model\TopSourcesResponse
+getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $source_type, $inline_only, $site_kind, $owner_type, $page, $per_page, $output, $collection_ids, $domains): \LLMPulse\Model\TopSourcesResponse
 ```
 
 Top cited sources
@@ -509,6 +509,8 @@ $sort = 'total_responses'; // string
 $query = 'query_example'; // string | Filter domains by case-insensitive partial match
 $source_type = 'source_type_example'; // string | Filter by source ownership or classification list (background keeps position-0 unlinked sources only).
 $inline_only = false; // bool | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only.
+$site_kind = 'site_kind_example'; // string | Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM.
+$owner_type = 'owner_type_example'; // string | Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM.
 $page = 1; // int
 $per_page = 20; // int
 $output = 'output_example'; // string | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON.
@@ -516,7 +518,7 @@ $collection_ids = array(56); // int[] | Tags (collections) to include at once, a
 $domains = array('domains_example'); // string[] | Restrict the result to these exact domains, case-insensitive: one domain or a comma-separated list, e.g. domains=wikipedia.org,reddit.com. The bracket form domains[]=wikipedia.org&domains[]=reddit.com is also accepted.
 
 try {
-    $result = $apiInstance->getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $source_type, $inline_only, $page, $per_page, $output, $collection_ids, $domains);
+    $result = $apiInstance->getTopSources($project_id, $range, $from, $to, $model, $collection_id, $country_code, $location_id, $language_code, $prompt, $prompt_type, $brand_kind, $sort, $query, $source_type, $inline_only, $site_kind, $owner_type, $page, $per_page, $output, $collection_ids, $domains);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MetricsApi->getTopSources: ', $e->getMessage(), PHP_EOL;
@@ -543,6 +545,8 @@ try {
 | **query** | **string**| Filter domains by case-insensitive partial match | [optional] |
 | **source_type** | **string**| Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [optional] |
 | **inline_only** | **bool**| When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [optional] [default to false] |
+| **site_kind** | **string**| Filter by domain site classification (one value or comma-separated list): editorial_publication, community_social, reference_database, organization_site, marketplace_directory, documentation, review_platform, search_portal, mixed, other, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [optional] |
+| **owner_type** | **string**| Filter by domain owner type (one value or comma-separated list): company, government, academic_research, nonprofit_association, individual_community, unknown (unknown also includes unclassified domains). Any other value returns 422 ERR_INVALID_PARAM. | [optional] |
 | **page** | **int**|  | [optional] [default to 1] |
 | **per_page** | **int**|  | [optional] [default to 20] |
 | **output** | **string**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] |
